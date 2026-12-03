@@ -38,7 +38,7 @@
 
   // course map: the fourteen Stations of the Cross along a marathon route
   document.querySelectorAll('.map').forEach(map=>{
-    const names=JSON.parse(map.querySelector('script[type="application/json"]').textContent);
+    const data=JSON.parse(map.querySelector('script[type="application/json"]').textContent); const names=data.map(d=>d.n);
     const RN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'];
     const box=map.querySelector('.map-svg'), card=map.querySelector('.station-card');
     const mq=matchMedia('(max-width:700px)'); const NS='http://www.w3.org/2000/svg';
@@ -69,7 +69,7 @@
       marks.forEach((m,j)=>{m.classList.toggle('on',j===i);m.classList.toggle('passed',j<i)});
       card.querySelector('.rn').textContent=RN[i];
       card.querySelector('h3').textContent=names[i];
-      card.querySelector('.of').textContent=T(`Station ${i+1} of 14`,`Estación ${i+1} de 14`);
+      card.querySelector('.of').innerHTML=T(`Station ${i+1} of 14`,`Estación ${i+1} de 14`)+' · <span class="mi"></span>';card.querySelector('.mi').textContent=data[i].m;card.querySelector('.verse').textContent=data[i].v;card.querySelector('.ref').textContent=data[i].r;
     }
     function stop(){if(timer){clearInterval(timer);timer=null}}
     function run(){stop();let i=0;go(0);timer=setInterval(()=>{i++;if(i>13){stop();return}go(i)},matchMedia('(prefers-reduced-motion:reduce)').matches?1800:1100)}

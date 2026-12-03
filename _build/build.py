@@ -78,6 +78,9 @@ BOOK_LD = {"@context":"https://schema.org","@type":"Book",
    {"@type":"Book","bookFormat":"https://schema.org/AudiobookFormat","offers":{"@type":"Offer","price":"14.99","priceCurrency":"USD","url":AUDIBLE}}]}
 
 
+ALT = {"": "es/", "the-final-turn": "el-giro-final/", "es": "", "el-giro-final": "the-final-turn/"}
+
+
 def depth(path):
     return "../" * (len(path.split("/")) if path else 0)
 
@@ -89,10 +92,10 @@ def page(path, title, desc, body, current, lang="en", ld=None):
         c = f' class="{cls}"' if cls else ""
         return f'<a href="{href if href.startswith("http") else r + href}"{cur}{c}>{label}</a>'
     if es:
-        links = [a("el-giro-final/","El libro","book"),a("es/#ken","Sobre Ken","about"),a("es/#parroquias","Parroquias","par"),a("es/#contacto","Contacto","contact"),a("","English","en","lang")]
+        links = [a("el-giro-final/","El libro","book"),a("es/#ken","Sobre Ken","about"),a("es/#parroquias","Parroquias","par"),a("es/#contacto","Contacto","contact"),a(ALT.get(path, ""),"English","en","lang")]
         cta = a("es/#avisame","Avísenme","x","buy")
     else:
-        links = [a("the-final-turn/","The Book","book"),a("about/","About Ken","about"),a("parishes/","Parishes &amp; Groups","par"),a("media/","Media","media"),a("contact/","Contact","contact"),a("es/","Español","es","lang")]
+        links = [a("the-final-turn/","The Book","book"),a("about/","About Ken","about"),a("parishes/","Parishes &amp; Groups","par"),a("media/","Media","media"),a("contact/","Contact","contact"),a(ALT.get(path, "es/"),"Español","es","lang")]
         cta = a(AMZ_PB,"Buy the book","x","buy")
     ldtag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ""
     doc = f"""<!doctype html>
@@ -106,8 +109,8 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{r}assets/img/{'el-giro-final' if es else 'the-final-turn'}-cover.jpg">
-<link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/site.css?v=5">
+<link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{r}assets/site.css?v=7">
 <script>try{{if(localStorage.getItem('desktopView')==='1'){{document.documentElement.classList.add('desktop-view');document.querySelector('meta[name=viewport]').setAttribute('content','width=1280')}}}}catch(e){{}}</script>
 {ldtag}
 </head>
@@ -132,7 +135,7 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 <span>{'Sitio por' if es else 'Site by'} <a href="https://lickitysplitweb.com">Lickity Split Web Design</a></span>
 </div>
 </div></footer>
-<script src="{r}assets/site.js?v=3" defer></script>
+<script src="{r}assets/site.js?v=6" defer></script>
 </body>
 </html>
 """
@@ -146,20 +149,48 @@ def book3d(r, img, alt, sm=False):
             f'<img class="front" src="{r}assets/img/{img}" width="625" height="1000" alt="{alt}"></div></div><div class="floor"></div></div>')
 
 
+VERSES_EN = [
+ ("Then he released to them Barabbas, and having scourged Jesus, delivered him unto them to be crucified.", "Matthew 27:26"),
+ ("And bearing his own cross, he went forth to that place which is called Calvary.", "John 19:17"),
+ ("All we like sheep have gone astray, every one hath turned aside into his own way: and the Lord hath laid on him the iniquity of us all.", "Isaiah 53:6"),
+ ("And thy own soul a sword shall pierce.", "Luke 2:35"),
+ ("They laid hold of one Simon of Cyrene, coming from the country; and they laid the cross on him to carry after Jesus.", "Luke 23:26"),
+ ("There is no beauty in him, nor comeliness.", "Isaiah 53:2"),
+ ("But I am a worm, and no man: the reproach of men, and the outcast of the people.", "Psalm 21:7"),
+ ("Daughters of Jerusalem, weep not over me; but weep for yourselves, and for your children.", "Luke 23:28"),
+ ("He was offered because it was his own will, and he opened not his mouth.", "Isaiah 53:7"),
+ ("They parted my garments amongst them; and upon my vesture they cast lots.", "Psalm 21:19"),
+ ("And when they were come to the place which is called Calvary, they crucified him there.", "Luke 23:33"),
+ ("Father, into thy hands I commend my spirit.", "Luke 23:46"),
+ ("He came therefore, and took away the body of Jesus.", "John 19:38"),
+ ("There was in the place where he was crucified, a garden; and in the garden a new sepulchre. There they laid Jesus.", "John 19:41-42"),
+]
+REFS_ES = ["Mt 27,26","Jn 19,17","Is 53,6","Lc 2,35","Lc 23,26","Is 53,2","Sal 22,7","Lc 23,28","Is 53,7","Sal 22,19","Lc 23,33","Lc 23,46","Jn 19,38","Jn 19,41-42"]
+
+
 def course(es=False):
     names = STATIONS_ES if es else STATIONS_EN
     T = (lambda en, sp: sp if es else en)
-    items = "".join(f"<li>{RN[i]}. {n}</li>" for i, n in enumerate(names))
+    data = []
+    for i, n in enumerate(names):
+        mile = round(26.2 * (i + 1) / 15, 1)
+        if es:
+            data.append({"n": n, "v": "", "r": "Lectura: " + REFS_ES[i], "m": f"Kilómetro {round(42.2 * (i + 1) / 15, 1)} de 42,2".replace(".", ",", 1)})
+        else:
+            v, ref = VERSES_EN[i]
+            data.append({"n": n, "v": f"“{v}”", "r": ref, "m": f"Mile {mile} of 26.2"})
+    items = "".join(f"<li>{RN[i]}. {d['n']}</li>" for i, d in enumerate(data))
+    d0 = data[0]
     return f"""<div class="map">
-  <script type="application/json">{json.dumps(names, ensure_ascii=False)}</script>
+  <script type="application/json">{json.dumps(data, ensure_ascii=False)}</script>
   <div class="map-svg"><noscript><ol>{items}</ol></noscript></div>
   <div class="station-card" aria-live="polite">
     <div class="rn">I</div>
-    <div><span class="of">{T('Station 1 of 14','Estación 1 de 14')}</span><h3>{names[0]}</h3></div>
+    <div><span class="of">{T('Station 1 of 14','Estación 1 de 14')} · <span class="mi">{d0['m']}</span></span><h3>{d0['n']}</h3><p class="verse">{d0['v']}</p><span class="ref">{d0['r']}</span></div>
     <div class="ctl"><button class="prev" type="button" aria-label="{T('Previous station','Estación anterior')}">←</button><button class="next" type="button" aria-label="{T('Next station','Estación siguiente')}">→</button><button class="run" type="button">{T('Run the course','Recorrer')}</button></div>
   </div>
 </div>
-<p class="map-note">{T('The fourteen Stations of the Cross, the prayer at the heart of Ken’s guide, set along a marathon course. Tap a station, or run the whole course.','Las catorce estaciones del Vía Crucis, la oración en el centro de la guía de Ken, a lo largo de un recorrido de maratón. Toque una estación o recorra todo el camino.')}</p>"""
+<p class="map-note">{T('The fourteen Stations of the Cross set along a 26.2-mile course, each with its Scripture (Douay-Rheims). Tap a station, use the arrows, or run the whole course.','Las catorce estaciones del Vía Crucis a lo largo de un maratón de 42,2 kilómetros, cada una con su lectura bíblica. Toque una estación o recorra todo el camino.')}</p>"""
 
 
 def moves(es=False):
@@ -201,7 +232,7 @@ def bib(es=False):
 
 def visual(r, es=False):
     cap = "Ken con su nieto, Christopher Younger." if es else "Ken with his grandson, Christopher Younger."
-    return (f'<div class="ken-visual"><figure class="portrait"><img src="{r}assets/img/ken-younger.jpg" width="1367" height="1068" alt="{cap[:-1]}" loading="lazy">'
+    return (f'<div class="ken-visual"><figure class="portrait"><img src="{r}assets/img/ken-younger.jpg" width="1705" height="1333" alt="{cap[:-1]}" loading="lazy">'
             f'<figcaption>{cap}</figcaption></figure>{bib(es)}</div>')
 
 
@@ -233,8 +264,8 @@ def form(kind, es=False):
       f'<div><button class="btn" type="submit">{T("Send","Enviar")}</button></div>{note}</form>')
 
 
-def praised(r, items, es=False):
-    names = " ".join(f'<a href="#praise">{n}</a>' for _, n, _ in items)
+def praised(r, items, es=False, href="#praise"):
+    names = " ".join(f'<a href="{href}">{n}</a>' for _, n, _ in items)
     return f'<div class="praised"><b>{"Elogiado por" if es else "Praised by"}</b>{names}</div>'
 
 
@@ -249,6 +280,28 @@ def lent_block(r):
 </div>"""
 
 
+BIO_SHORT_ES = ("Ken Younger es veterano de la Fuerza Aérea de los Estados Unidos con discapacidad, maratonista, exmisionero laico de SOLT "
+  "y feligrés de la Comunidad Católica Príncipe de la Paz en Houston. Es autor de The Final Turn, cuya edición en español, El Giro Final, llegará pronto.")
+
+
+def finish_band(r):
+    return f"""<section class="dark finish"><div class="wrap">
+  <div class="finish-sign"><strong>FINISH</strong><em>3:34:42</em></div>
+  <h2>Get your copy of <em>The Final Turn</em>.</h2>
+  <div class="btns"><a class="btn" href="{AMZ_PB}">Paperback · $14.95</a><a class="btn line" href="{AMZ_K}">Kindle · $9.99</a><a class="btn line" href="{AUDIBLE}">Audible · $14.99</a></div>
+</div></section>"""
+
+
+def meet(r, es=False):
+    T = (lambda en, sp: sp if es else en)
+    cap = T("Ken with his grandson, Christopher Younger.", "Ken con su nieto, Christopher Younger.")
+    link = f'<a class="btn line" href="{r}about/">More about Ken</a>' if not es else ""
+    return f"""<div class="wrap author-card">
+  <figure class="portrait"><img src="{r}assets/img/ken-younger.jpg" width="1705" height="1333" alt="{cap[:-1]}" loading="lazy"><figcaption>{cap}</figcaption></figure>
+  <div><span class="cap">{T('The author','El autor')}</span><h2>{T('Meet Ken Younger','Conozca a Ken Younger')}</h2><p>{BIO_SHORT_ES if es else BIO_SHORT}</p>{link}</div>
+</div>"""
+
+
 def home():
     p = ""; r = depth(p)
     body = f"""
@@ -258,109 +311,70 @@ def home():
       <span class="cap">The new book from Ken Younger</span>
       <h1>The ultimate race cannot be run on human grit alone.</h1>
       <p class="lede"><em>The Final Turn</em> is a fourteen-station spiritual guide for lay Catholics on self-examination, reconciliation, and preparing for eternity, from a marathoner who has run all 26.2 miles.</p>
-      <div class="btns"><a class="btn" href="{AMZ_PB}">Buy the paperback</a><a class="btn line" href="#course">Walk the course</a></div>
-      <div class="meta"><span>Paperback $14.95</span><span>Kindle $9.99</span><span>Audible $14.99</span></div>
+      <div class="btns"><a class="btn" href="{AMZ_PB}">Buy the paperback</a><a class="btn line" href="{r}the-final-turn/#course">Inside the book</a></div>
     </div>
     {book3d(r, "the-final-turn-cover.jpg", "The Final Turn by Ken Younger, foreword by Dr. Ronda Chervin")}
   </div>
-  {praised(r, PRAISE_EN)}
+  {praised(r, PRAISE_EN, href=r + "the-final-turn/#praise")}
 </div></section>
 
-<section id="course"><div class="wrap">
-  <div class="split" style="align-items:end;margin-bottom:clamp(32px,4vw,52px)">
-    <div><span class="cap">Inside the book</span><h2>Fourteen stations. Twenty-six point two miles.</h2></div>
-    <div class="prose"><p>{DESC_EN[1]}</p><p style="margin:0">With a foreword by Dr. Ronda Chervin.</p></div>
+<section id="book"><div class="wrap">
+  <div class="split" style="align-items:end">
+    <div><span class="cap">The book</span><h2>Fourteen stations. Twenty-six point two miles.</h2></div>
+    <div class="prose"><p>{DESC_EN[1]}</p><p style="margin:0"><a href="{r}the-final-turn/#course">Run the course, station by station →</a></p></div>
   </div>
-  {course()}
   {moves()}
 </div></section>
 
-<section class="dark" id="praise"><div class="wrap">
-  <span class="cap">Praise for The Final Turn</span>
-  <h2>Pastors, priests, and a fellow marathoner.</h2>
-  {praise_tabs(PRAISE_EN, "pr")}
-</div></section>
+<section class="tint" id="ken">{meet(r)}</section>
 
-<section id="ken"><div class="wrap ken">
-  {visual(r)}
-  <div class="prose">
-    <span class="cap">About the author</span>
-    <h2>Not written from a pedestal.</h2>
-    <p>{BIO_EN}</p>
-    <div class="btns"><a class="btn line" href="{r}about/">More about Ken</a></div>
-  </div>
-</div></section>
+<section id="lent"><div class="wrap">{lent_block(r)}</div></section>
 
-<section class="tint" id="lent"><div class="wrap">{lent_block(r)}</div></section>
+{es_strip(r)}
 
-<section class="lapis" lang="es"><div class="wrap es-band">
-  {book3d(r, "el-giro-final-cover.jpg", "El Giro Final de Ken Younger", sm=True)}
-  <div class="prose">
-    <span class="cap">En español · Próximamente</span>
-    <h2>El Giro Final</h2>
-    <p>Guía para el laico sobre el examen de conciencia, la reconciliación y la preparación para la eternidad. La edición en español llegará pronto de En Route Books and Media.</p>
-    {form("notify", True)}
-    <p style="margin-top:18px"><a href="{r}es/">Visite el sitio en español →</a></p>
-  </div>
-</div></section>
-
-<section class="dark finish"><div class="wrap">
-  <div class="finish-sign"><strong>FINISH</strong><em>3:34:42</em></div>
-  <h2>Get your copy of <em>The Final Turn</em>.</h2>
-  <div class="btns"><a class="btn" href="{AMZ_PB}">Paperback · $14.95</a><a class="btn line" href="{AMZ_K}">Kindle · $9.99</a><a class="btn line" href="{AUDIBLE}">Audible · $14.99</a></div>
-</div></section>"""
+{finish_band(r)}"""
     page(p, "Ken Younger · The Final Turn", "The Final Turn by Ken Younger: a fourteen-station spiritual guide for lay Catholics on self-examination, reconciliation, and preparing for eternity.", body, "home", ld=BOOK_LD)
+
+
+def es_strip(r):
+    return f"""<section class="es-strip" lang="es"><div class="wrap">
+  <img src="{r}assets/img/el-giro-final-cover.jpg" width="625" height="1000" alt="" loading="lazy">
+  <p><span class="cap">También en español</span><em>El Giro Final</em>, la edición en español, llegará pronto de En Route Books and Media.</p>
+  <a class="btn line" href="{r}es/">Sitio en español</a>
+</div></section>"""
 
 
 def book_page():
     p = "the-final-turn"; r = depth(p)
-    faq = [("What formats is the book available in?", f'Paperback ($14.95) and Kindle ($9.99) on <a href="{AMZ_PB}">Amazon</a>, and an audiobook ($14.99) on <a href="{AUDIBLE}">Audible</a>.'),
-           ("Who wrote the foreword?", "Dr. Ronda Chervin."),
-           ("Can my parish or group order copies?", f'Yes. Bookstores, parishes, and schools can <a href="{ER_INST}">order at a discount from En Route Books and Media</a>. See <a href="{r}parishes/">Parishes &amp; Groups</a> to get in touch with Ken.'),
-           ("Is there a Spanish edition?", f'Yes. <a href="{r}el-giro-final/"><em>El Giro Final</em></a> is coming soon from En Route Books and Media.'),
-           ("Who publishes the book?", "En Route Books and Media.")]
-    faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
     body = f"""
-<section class="hero"><div class="wrap"><div class="hero-grid">
+<section class="book-hero-light"><div class="wrap"><div class="bh-grid">
+  <div class="light">{book3d(r, "the-final-turn-cover.jpg", "The Final Turn by Ken Younger")}</div>
   <div>
     <span class="cap">Available now · En Route Books and Media</span>
     <h1>The Final Turn</h1>
     <p class="lede">A Layman’s Guide to Self-Examination, Reconciliation, and Preparing for Eternity</p>
-    <p>By Ken Younger · Foreword by Dr. Ronda Chervin</p>
-    <ul class="buybox">
+    <p>By <a href="{r}about/">Ken Younger</a> · Foreword by Dr. Ronda Chervin</p>
+    <ul class="buybox light">
       <li><span class="fmt">Paperback</span><span class="price">$14.95</span><a href="{AMZ_PB}">Amazon</a></li>
       <li><span class="fmt">Kindle</span><span class="price">$9.99</span><a href="{AMZ_K}">Amazon</a></li>
       <li><span class="fmt">Audiobook</span><span class="price">$14.99</span><a href="{AUDIBLE}">Audible</a></li>
     </ul>
     <p style="margin-top:18px;font-size:1rem">Ordering for a parish or group? <a href="{r}parishes/">See group orders →</a></p>
   </div>
-  {book3d(r, "the-final-turn-cover.jpg", "The Final Turn by Ken Younger")}
 </div></div></section>
 
-<section><div class="wrap split">
-  <div><span class="cap">About the book</span><h2>The ultimate race cannot be run on human grit alone.</h2></div>
-  <div class="prose">{''.join(f'<p>{d}</p>' for d in DESC_EN)}</div>
-</div></section>
-
-<section class="tint" id="course"><div class="wrap">
-  <span class="cap">The course</span><h2 style="margin-bottom:clamp(28px,4vw,44px)">Fourteen stations, start to finish.</h2>
+<section id="course"><div class="wrap">
+  <div class="split" style="align-items:end;margin-bottom:clamp(32px,4vw,52px)">
+    <div><span class="cap">Inside the book</span><h2>Run the course, station by station.</h2></div>
+    <div class="prose"><p>{DESC_EN[0]}</p><p style="margin:0">{DESC_EN[2]}</p></div>
+  </div>
   {course()}
-  {moves()}
 </div></section>
 
-<section id="praise"><div class="wrap">
-  <span class="cap">Praise</span><h2>What pastors and readers are saying</h2>
-  {praise_grid(PRAISE_EN)}
-</div></section>
-
-<section class="tint"><div class="wrap split">
-  <div><span class="cap">Questions</span><h2>About the book</h2></div>
-  <div class="faq">{faq_html}</div>
-</div></section>
-
-<section class="lapis"><div class="wrap split" style="align-items:center">
-  <div><span class="cap">About the author</span><h2>Ken Younger</h2><p>{BIO_SHORT}</p><div class="btns"><a class="btn line" href="{r}about/">Read Ken’s story</a></div></div>
-  {book3d(r, "el-giro-final-cover.jpg", "El Giro Final de Ken Younger", sm=True)}
+<section class="dark" id="praise"><div class="wrap">
+  <span class="cap">Praise for The Final Turn</span>
+  <h2>Pastors, priests, and a fellow marathoner.</h2>
+  {praise_tabs(PRAISE_EN, "pr")}
 </div></section>"""
     page(p, "The Final Turn · Ken Younger", "The Final Turn by Ken Younger: a 14-station spiritual guide to self-examination, reconciliation, and preparing for eternity. Paperback, Kindle, and Audible.", body, "book", ld=BOOK_LD)
 
@@ -369,13 +383,14 @@ def giro_page():
     p = "el-giro-final"; r = depth(p)
     ld = {"@context":"https://schema.org","@type":"Book","name":"El Giro Final","author":{"@type":"Person","name":"Ken Younger"},"inLanguage":"es","publisher":{"@type":"Organization","name":"En Route Books and Media"}}
     body = f"""
-<section class="hero es-hero"><div class="wrap"><div class="hero-grid">
+<section class="book-hero-light"><div class="wrap"><div class="bh-grid">
+  <div class="light">{book3d(r, "el-giro-final-cover.jpg", "El Giro Final de Ken Younger")}</div>
   <div>
     <span class="cap">Próximamente · En Route Books and Media</span>
     <h1>El Giro Final</h1>
     <p class="lede">Guía para el laico sobre el examen de conciencia, la reconciliación y la preparación para la eternidad</p>
-    <p>Por Ken Younger · Prólogo de Ronda Chervin</p>
-    <ul class="buybox">
+    <p>Por <a href="{r}es/#ken">Ken Younger</a> · Prólogo de Ronda Chervin</p>
+    <ul class="buybox light">
       <li><span class="fmt">Tapa blanda</span><span class="price">$14.95</span><span class="soon">Próximamente</span></li>
       <li><span class="fmt">Kindle</span><span class="price">$9.99</span><span class="soon">Próximamente</span></li>
       <li><span class="fmt">Audiolibro</span><span class="price">$14.99</span><span class="soon">Próximamente</span></li>
@@ -383,28 +398,20 @@ def giro_page():
     <p style="margin:22px 0 0">Déjenos su correo y le avisaremos cuando salga.</p>
     {form("notify", True)}
   </div>
-  {book3d(r, "el-giro-final-cover.jpg", "El Giro Final de Ken Younger")}
 </div></div></section>
 
-<section><div class="wrap split">
-  <div><span class="cap">Sobre el libro</span><h2>La carrera definitiva no puede correrse solo con la fuerza de voluntad humana.</h2></div>
-  <div class="prose">{''.join(f'<p>{d}</p>' for d in DESC_ES)}</div>
-</div></section>
-
-<section class="tint"><div class="wrap">
-  <span class="cap">El recorrido</span><h2 style="margin-bottom:clamp(28px,4vw,44px)">Catorce estaciones, de la salida a la meta.</h2>
+<section id="course"><div class="wrap">
+  <div class="split" style="align-items:end;margin-bottom:clamp(32px,4vw,52px)">
+    <div><span class="cap">Dentro del libro</span><h2>Recorra las estaciones, una por una.</h2></div>
+    <div class="prose"><p>{DESC_ES[0]}</p><p style="margin:0">{DESC_ES[2]}</p></div>
+  </div>
   {course(True)}
-  {moves(True)}
 </div></section>
 
-<section id="praise"><div class="wrap">
-  <span class="cap">Elogios</span><h2>Lo que dicen sacerdotes y lectores</h2>
-  {praise_grid(PRAISE_ES)}
-</div></section>
-
-<section class="lapis"><div class="wrap split" style="align-items:center">
-  <div><span class="cap">Sobre el autor</span><h2>Ken Younger</h2><p>{BIO_ES}</p></div>
-  {book3d(r, "the-final-turn-cover.jpg", "The Final Turn de Ken Younger", sm=True)}
+<section class="dark" id="praise"><div class="wrap">
+  <span class="cap">Elogios</span>
+  <h2>Párrocos, sacerdotes y un compañero maratonista.</h2>
+  {praise_tabs(PRAISE_ES, "pe", True)}
 </div></section>"""
     page(p, "El Giro Final · Ken Younger", "El Giro Final de Ken Younger: guía para el laico sobre el examen de conciencia, la reconciliación y la preparación para la eternidad.", body, "book", lang="es", ld=ld)
 
@@ -418,39 +425,27 @@ def es_home():
       <span class="cap">El nuevo libro de Ken Younger</span>
       <h1>La carrera definitiva no puede correrse solo con la fuerza de voluntad humana.</h1>
       <p class="lede"><em>El Giro Final</em> es una guía espiritual de catorce estaciones para los católicos laicos sobre el examen de conciencia, la reconciliación y la preparación para la eternidad.</p>
-      <div class="btns"><a class="btn" href="#avisame">Avísenme cuando salga</a><a class="btn line" href="#recorrido">Recorrer las estaciones</a></div>
-      <div class="meta"><span>Próximamente</span><span>Tapa blanda, Kindle y audiolibro</span><span>Prólogo de Ronda Chervin</span></div>
+      <div class="btns"><a class="btn" href="#avisame">Avísenme cuando salga</a><a class="btn line" href="{r}el-giro-final/#course">Dentro del libro</a></div>
     </div>
     {book3d(r, "el-giro-final-cover.jpg", "El Giro Final de Ken Younger")}
   </div>
-  {praised(r, PRAISE_ES, True)}
+  {praised(r, PRAISE_ES, True, href=r + "el-giro-final/#praise")}
 </div></section>
 
-<section id="recorrido"><div class="wrap">
-  <div class="split" style="align-items:end;margin-bottom:clamp(32px,4vw,52px)">
-    <div><span class="cap">Dentro del libro</span><h2>Catorce estaciones. 42,2 kilómetros.</h2></div>
-    <div class="prose"><p>{DESC_ES[1]}</p></div>
+<section id="libro"><div class="wrap">
+  <div class="split" style="align-items:end">
+    <div><span class="cap">El libro</span><h2>Catorce estaciones. 42,2 kilómetros.</h2></div>
+    <div class="prose"><p>{DESC_ES[1]}</p><p style="margin:0"><a href="{r}el-giro-final/#course">Recorra las estaciones una por una →</a></p></div>
   </div>
-  {course(True)}
   {moves(True)}
 </div></section>
 
-<section class="dark" id="praise"><div class="wrap">
-  <span class="cap">Elogios</span>
-  <h2>Párrocos, sacerdotes y un compañero maratonista.</h2>
-  {praise_tabs(PRAISE_ES, "pe", True)}
-</div></section>
-
-<section id="ken"><div class="wrap ken">
+<section class="tint" id="ken"><div class="wrap ken">
   {visual(r, True)}
-  <div class="prose">
-    <span class="cap">Sobre el autor</span>
-    <h2>No escrito desde un pedestal.</h2>
-    <p>{BIO_ES}</p>
-  </div>
+  <div class="prose"><span class="cap">Sobre el autor</span><h2>Ken Younger</h2><p>{BIO_ES}</p></div>
 </div></section>
 
-<section class="tint" id="parroquias"><div class="wrap lent">
+<section id="parroquias"><div class="wrap lent">
   <div class="date"><em>Cuaresma 2027 · Miércoles de Ceniza</em>10 de febrero</div>
   <div>
     <h2>Para parroquias y grupos</h2>
@@ -466,7 +461,6 @@ def es_home():
     <h2>Le avisaremos cuando salga.</h2>
     <p>Déjenos su correo electrónico. Mientras tanto, la edición en inglés, <em>The Final Turn</em>, ya está disponible en tapa blanda, Kindle y Audible.</p>
     {form("notify", True)}
-    <p style="margin-top:18px"><a href="{r}the-final-turn/">Ver la edición en inglés →</a></p>
   </div>
 </div></section>
 
@@ -485,23 +479,10 @@ def about():
   {visual(r)}
   <div class="prose">
     <span class="cap">About Ken</span>
-    <h1>Not written from a pedestal.</h1>
-    <p class="lede" style="margin-bottom:1.2em">A marathoner, an Air Force veteran, and a Catholic layman who writes about the race toward home.</p>
+    <h1>Ken Younger</h1>
     <p>{BIO_EN}</p>
+    <div class="btns"><a class="btn" href="{r}contact/">Write to Ken</a><a class="btn line" href="{r}the-final-turn/">The Final Turn</a></div>
   </div>
-</div></section>
-
-<section class="tint"><div class="wrap">
-  <span class="cap">Books</span><h2 style="margin-bottom:clamp(28px,4vw,48px)">Ken’s books</h2>
-  <div class="split">
-    <div class="es-band light">{book3d(r, "the-final-turn-cover.jpg", "The Final Turn", sm=True)}<div><span class="cap">Available now</span><h3><a href="{r}the-final-turn/" style="color:inherit;text-decoration:none">The Final Turn</a></h3><p>A Layman’s Guide to Self-Examination, Reconciliation, and Preparing for Eternity.</p><a class="btn" href="{r}the-final-turn/">See the book</a></div></div>
-    <div class="es-band light" lang="es">{book3d(r, "el-giro-final-cover.jpg", "El Giro Final", sm=True)}<div><span class="cap">Próximamente</span><h3><a href="{r}el-giro-final/" style="color:inherit;text-decoration:none">El Giro Final</a></h3><p>La edición en español, con prólogo de Ronda Chervin.</p><a class="btn line" href="{r}el-giro-final/">Ver el libro</a></div></div>
-  </div>
-</div></section>
-
-<section class="dark finish"><div class="wrap">
-  <h2>Have a question for Ken, or a group that should read the book?</h2>
-  <div class="btns"><a class="btn" href="{r}contact/">Write to Ken</a><a class="btn line" href="{r}parishes/">Parishes &amp; groups</a></div>
 </div></section>"""
     page(p, "About Ken Younger", "Ken Younger is a disabled U.S. Air Force veteran, marathoner, former SOLT Lay Missionary, and author of The Final Turn.", body, "about", ld=ld)
 
@@ -514,26 +495,18 @@ def parishes():
             ("Runners and veterans","Share it with the runners, veterans, and athletes in your parish.")]
     uses_html = "".join(f'<li><span class="rn">{RN[i]}</span><div><b>{h}</b>{t}</div></li>' for i, (h, t) in enumerate(uses))
     body = f"""
-<section class="page-head"><div class="wrap">
-  <span class="cap">Parishes &amp; groups</span>
-  <h1>For parishes, retreats, and small groups.</h1>
-  <p class="lede">A fourteen-station guide fits the rhythm of parish life, from Lenten Fridays to small groups and retreat weekends.</p>
+<section class="page-head"><div class="wrap split" style="align-items:end">
+  <div><span class="cap">Parishes &amp; groups</span><h1>For parishes, retreats, and small groups.</h1></div>
+  <div class="prose"><p class="lede" style="margin:0">Lent begins Ash Wednesday, February 10, 2027. Bookstores, parishes, and schools can order <em>The Final Turn</em> at a discount from the publisher.</p><div class="btns"><a class="btn" href="{ER_INST}">Order from En Route</a><a class="btn line" href="#inquiry">Send Ken a note</a></div></div>
 </div></section>
 
-<section class="tint"><div class="wrap">{lent_block(r).replace(f'<a class="btn" href="{r}parishes/">Parish and group orders</a>', '<a class="btn" href="#inquiry">Send Ken a note</a>')}</div></section>
-
-<section><div class="wrap split">
-  <div><span class="cap">Ideas for your group</span><h2>Four ways to use the book together</h2><p class="prose">Suggestions for parish staff and group leaders.</p></div>
+<section class="tint"><div class="wrap split">
+  <div><span class="cap">Ideas for your group</span><h2>Four ways to use the book together</h2></div>
   <ul class="uses">{uses_html}</ul>
 </div></section>
 
-<section class="tint" id="inquiry"><div class="wrap split">
-  <div>
-    <span class="cap">Order copies</span>
-    <h2>Discounted copies come from the publisher.</h2>
-    <p class="prose">Bookstores, parishes, and schools can order <em>The Final Turn</em> at a discount through En Route Books and Media. To tell Ken about your group, or ask him a question, use the form.</p>
-    <div class="btns"><a class="btn line" href="{ER_INST}">Order from En Route</a></div>
-  </div>
+<section id="inquiry"><div class="wrap split">
+  <div><span class="cap">Tell Ken about your group</span><h2>Questions, or a group reading the book?</h2><p class="prose">Use the form, and Ken will see your note.</p></div>
   {form("group")}
 </div></section>"""
     page(p, "Parishes & Groups · The Final Turn", "Order The Final Turn for your parish, retreat, or small group, and get in touch with author Ken Younger.", body, "par")
@@ -566,7 +539,7 @@ def media():
   <div class="downloads">
     <a href="{r}assets/img/the-final-turn-cover.jpg" download><figure><img src="{r}assets/img/the-final-turn-cover.jpg" width="625" height="1000" alt="The Final Turn cover" loading="lazy"><figcaption>The Final Turn cover</figcaption></figure></a>
     <a href="{r}assets/img/el-giro-final-cover.jpg" download><figure><img src="{r}assets/img/el-giro-final-cover.jpg" width="625" height="1000" alt="El Giro Final cover" loading="lazy"><figcaption>El Giro Final cover</figcaption></figure></a>
-    <a href="{r}assets/img/ken-younger.jpg" download><figure><img src="{r}assets/img/ken-younger.jpg" width="1367" height="1068" alt="Ken Younger with his grandson" loading="lazy"><figcaption>Author photo</figcaption></figure></a>
+    <a href="{r}assets/img/ken-younger.jpg" download><figure><img src="{r}assets/img/ken-younger.jpg" width="1705" height="1333" alt="Ken Younger with his grandson" loading="lazy"><figcaption>Author photo</figcaption></figure></a>
   </div>
 </div></section>
 

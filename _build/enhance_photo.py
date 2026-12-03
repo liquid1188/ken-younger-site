@@ -16,11 +16,11 @@ with torch.no_grad():
     y = model(x)
 up = Image.fromarray((y.squeeze(0).permute(1, 2, 0).clamp(0, 1).numpy() * 255).round().astype("uint8"))
 plain = inner.resize(up.size, Image.LANCZOS)
-mix = Image.blend(plain, up, 0.68)
+mix = Image.blend(plain, up, 0.5).filter(ImageFilter.GaussianBlur(0.6))
 arr = np.asarray(mix).astype(float)
-arr += np.random.default_rng(7).normal(0, 2.2, arr.shape[:2])[..., None]
-mix = Image.fromarray(arr.clip(0, 255).astype("uint8")).filter(ImageFilter.UnsharpMask(radius=1.2, percent=40, threshold=2))
+arr += np.random.default_rng(7).normal(0, 1.2, arr.shape[:2])[..., None]
+mix = Image.fromarray(arr.clip(0, 255).astype("uint8"))
 w, h = mix.size
 mix = mix.crop((int(w * .02), 0, int(w * .98), int(h * .975)))
-mix.save(out, quality=90, optimize=True, progressive=True)
+mix.save(out, quality=92, optimize=True, progressive=True)
 print(mix.size)
