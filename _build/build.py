@@ -151,7 +151,7 @@ def book3d(r, img, alt, sm=False):
 
 VERSES_EN = [
  ("Then he released to them Barabbas, and having scourged Jesus, delivered him unto them to be crucified.", "Matthew 27:26"),
- ("And bearing his own cross, he went forth to that place which is called Calvary.", "John 19:17"),
+ ("And bearing his own cross, he went forth to the place which is called Calvary, but in Hebrew Golgotha.", "John 19:17"),
  ("All we like sheep have gone astray, every one hath turned aside into his own way: and the Lord hath laid on him the iniquity of us all.", "Isaiah 53:6"),
  ("And thy own soul a sword shall pierce.", "Luke 2:35"),
  ("They laid hold of one Simon of Cyrene, coming from the country; and they laid the cross on him to carry after Jesus.", "Luke 23:26"),
@@ -162,10 +162,10 @@ VERSES_EN = [
  ("They parted my garments amongst them; and upon my vesture they cast lots.", "Psalm 21:19"),
  ("And when they were come to the place which is called Calvary, they crucified him there.", "Luke 23:33"),
  ("Father, into thy hands I commend my spirit.", "Luke 23:46"),
- ("He came therefore, and took away the body of Jesus.", "John 19:38"),
- ("There was in the place where he was crucified, a garden; and in the garden a new sepulchre. There they laid Jesus.", "John 19:41-42"),
+ ("He came therefore and took away the body of Jesus.", "John 19:38"),
+ ("Now there was in the place where he was crucified, a garden; and in the garden a new sepulchre, wherein no man yet had been laid.", "John 19:41"),
 ]
-REFS_ES = ["Mt 27,26","Jn 19,17","Is 53,6","Lc 2,35","Lc 23,26","Is 53,2","Sal 22,7","Lc 23,28","Is 53,7","Sal 22,19","Lc 23,33","Lc 23,46","Jn 19,38","Jn 19,41-42"]
+REFS_ES = ["Mt 27,26","Jn 19,17","Is 53,6","Lc 2,35","Lc 23,26","Is 53,2","Sal 22,7","Lc 23,28","Is 53,7","Sal 22,19","Lc 23,33","Lc 23,46","Jn 19,38","Jn 19,41"]
 
 
 def course(es=False):
