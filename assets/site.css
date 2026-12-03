@@ -152,7 +152,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 @media (max-width:760px){.praise-grid{columns:1}}
 
 /* race bib */
-.ken{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,96px);align-items:start}
+.ken{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,6vw,96px);align-items:start}
 @media (max-width:860px){.ken{grid-template-columns:1fr}}
 .bib{position:relative;background:#fff;border:1px solid var(--line);box-shadow:0 34px 60px -32px rgba(14,31,51,.5);transform:rotate(-2deg);padding-bottom:24px;max-width:420px;margin:10px auto 0}
 .bib .pin{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#a4adb6 55%,#5d656e);box-shadow:0 1px 2px rgba(0,0,0,.4);z-index:2}
@@ -248,3 +248,15 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(90,61,124,.25);bo
 .desk-toggle{background:none;border:1px solid rgba(255,255,255,.3);color:#f1e7cf;font:400 .7rem var(--cap);letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;border-radius:2px;display:none;min-height:40px}
 @media (max-width:900px){.desk-toggle{display:inline-block}}
 html.desktop-view .desk-toggle{display:inline-block}
+
+/* author photo with pinned bib */
+.ken-visual{position:relative;padding-bottom:230px}
+.portrait{margin:0;background:#fff;padding:12px 12px 0;border:1px solid var(--line);box-shadow:0 30px 60px -34px rgba(14,31,51,.5);transform:rotate(-1deg)}
+.portrait img{width:100%}
+.portrait figcaption{font:italic 500 1.05rem/1.3 var(--disp);color:var(--muted);padding:10px 2px 14px;max-width:52%}
+.ken-visual .bib{position:absolute;right:-16px;bottom:0;width:min(300px,62%);margin:0;transform:rotate(3deg)}
+.ken-visual .bib .num{font-size:4.4rem;margin-top:12px}
+.ken-visual .bib .name{margin-bottom:14px}
+.ken-visual .bib .band{padding:14px 26px}
+.ken-visual .bib dl{margin:0 22px;font-size:.88rem;gap:6px 12px;padding-top:12px}
+@media (max-width:860px){.ken-visual{padding-bottom:0}.portrait figcaption{max-width:none}.ken-visual .bib{position:relative;right:auto;bottom:auto;width:auto;max-width:360px;margin:-24px 0 0 auto;transform:rotate(2deg)}}

@@ -107,7 +107,7 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{r}assets/img/{'el-giro-final' if es else 'the-final-turn'}-cover.jpg">
 <link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/site.css?v=3">
+<link rel="stylesheet" href="{r}assets/site.css?v=4">
 <script>try{{if(localStorage.getItem('desktopView')==='1'){{document.documentElement.classList.add('desktop-view');document.querySelector('meta[name=viewport]').setAttribute('content','width=1280')}}}}catch(e){{}}</script>
 {ldtag}
 </head>
@@ -199,6 +199,12 @@ def bib(es=False):
 </div>"""
 
 
+def visual(r, es=False):
+    cap = "Ken con su nieto, Christopher Younger." if es else "Ken with his grandson, Christopher Younger."
+    return (f'<div class="ken-visual"><figure class="portrait"><img src="{r}assets/img/ken-younger.jpg" width="1367" height="1068" alt="{cap[:-1]}" loading="lazy">'
+            f'<figcaption>{cap}</figcaption></figure>{bib(es)}</div>')
+
+
 def snap(r, es=False):
     cap = "Ken con su nieto, Christopher Younger." if es else "Ken with his grandson, Christopher Younger."
     return f'<figure class="snap"><img src="{r}assets/img/ken-younger.jpg" width="358" height="280" alt="{cap[:-1]}"><figcaption>{cap}</figcaption></figure>'
@@ -276,12 +282,11 @@ def home():
 </div></section>
 
 <section id="ken"><div class="wrap ken">
-  {bib()}
+  {visual(r)}
   <div class="prose">
     <span class="cap">About the author</span>
     <h2>Not written from a pedestal.</h2>
     <p>{BIO_EN}</p>
-    {snap(r)}
     <div class="btns"><a class="btn line" href="{r}about/">More about Ken</a></div>
   </div>
 </div></section>
@@ -437,12 +442,11 @@ def es_home():
 </div></section>
 
 <section id="ken"><div class="wrap ken">
-  {bib(True)}
+  {visual(r, True)}
   <div class="prose">
     <span class="cap">Sobre el autor</span>
     <h2>No escrito desde un pedestal.</h2>
     <p>{BIO_ES}</p>
-    {snap(r, True)}
   </div>
 </div></section>
 
@@ -478,13 +482,12 @@ def about():
     ld = {"@context":"https://schema.org","@type":"Person","name":"Ken Younger","description":BIO_SHORT}
     body = f"""
 <section><div class="wrap ken">
-  {bib()}
+  {visual(r)}
   <div class="prose">
     <span class="cap">About Ken</span>
     <h1>Not written from a pedestal.</h1>
     <p class="lede" style="margin-bottom:1.2em">A marathoner, an Air Force veteran, and a Catholic layman who writes about the race toward home.</p>
     <p>{BIO_EN}</p>
-    {snap(r)}
   </div>
 </div></section>
 
@@ -563,7 +566,7 @@ def media():
   <div class="downloads">
     <a href="{r}assets/img/the-final-turn-cover.jpg" download><figure><img src="{r}assets/img/the-final-turn-cover.jpg" width="625" height="1000" alt="The Final Turn cover" loading="lazy"><figcaption>The Final Turn cover</figcaption></figure></a>
     <a href="{r}assets/img/el-giro-final-cover.jpg" download><figure><img src="{r}assets/img/el-giro-final-cover.jpg" width="625" height="1000" alt="El Giro Final cover" loading="lazy"><figcaption>El Giro Final cover</figcaption></figure></a>
-    <a href="{r}assets/img/ken-younger.jpg" download><figure><img src="{r}assets/img/ken-younger.jpg" width="358" height="280" alt="Ken Younger" loading="lazy"><figcaption>Author photo</figcaption></figure></a>
+    <a href="{r}assets/img/ken-younger.jpg" download><figure><img src="{r}assets/img/ken-younger.jpg" width="1367" height="1068" alt="Ken Younger with his grandson" loading="lazy"><figcaption>Author photo</figcaption></figure></a>
   </div>
 </div></section>
 
