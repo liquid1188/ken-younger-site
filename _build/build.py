@@ -512,8 +512,8 @@ def parishes():
     uses_html = "".join(f'<li><span class="rn">{RN[i]}</span><div><b>{h}</b>{t}</div></li>' for i, (h, t) in enumerate(uses))
     body = f"""
 <section class="page-head"><div class="wrap">
-  <span class="cap">Parishes, retreats, and small groups</span>
-  <h1>Bring <em>The Final Turn</em> to your people.</h1>
+  <span class="cap">Parishes &amp; groups</span>
+  <h1>For parishes, retreats, and small groups.</h1>
   <p class="lede">A fourteen-station guide fits the rhythm of parish life, from Lenten Fridays to small groups and retreat weekends.</p>
 </div></section>
 
