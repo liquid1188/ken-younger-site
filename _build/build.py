@@ -81,6 +81,27 @@ BOOK_LD = {"@context":"https://schema.org","@type":"Book",
 ALT = {"": "es/", "the-final-turn": "el-giro-final/", "es": "", "el-giro-final": "the-final-turn/"}
 
 
+RACE = [
+ ("1969", "Phan Rang Air Base, Republic of Vietnam", [("race-airman-1969.jpg",1000,1085),("race-phan-rang-1969.jpg",1000,1587),("race-crash-1969.jpg",1200,800),("race-airmen-1969.jpg",1200,900)]),
+ ("1983", "The marathon, 26.2 miles", [("race-runner-1983.jpg",1100,1100)]),
+ ("", "Profound struggles", [("race-bottles.jpg",900,900),("race-nightstand.jpg",900,900)]),
+ ("", "A hard-fought return to God’s grace", [("race-jesus-child.jpg",705,1066),("race-crucifixion.jpg",706,1066),("race-madonna.jpg",736,1312)]),
+ ("At 80", "A new vocation: writing", [("the-final-turn-cover.jpg",1250,2026)]),
+]
+
+
+def race_section(r):
+    rows = []
+    for yr, title, imgs in RACE:
+        figs = "".join(f'<figure><img src="{r}assets/img/{f}" width="{w}" height="{h}" alt="Drawing: {title}" loading="lazy"></figure>' for f, w, h in imgs)
+        rows.append(f'<li class="leg"><div class="leg-head"><span class="yr">{yr}</span><h3>{title}</h3></div><div class="leg-imgs n{len(imgs)}">{figs}</div></li>')
+    return f"""<section class="tint" id="race"><div class="wrap">
+  <span class="cap">Ken’s race</span>
+  <h2 style="margin-bottom:clamp(28px,4vw,48px)">The long road to <em>The Final Turn</em></h2>
+  <ol class="legs">{''.join(rows)}</ol>
+</div></section>"""
+
+
 def depth(path):
     return "../" * (len(path.split("/")) if path else 0)
 
@@ -110,7 +131,7 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{r}assets/img/{'el-giro-final' if es else 'the-final-turn'}-cover.jpg">
 <link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/site.css?v=8">
+<link rel="stylesheet" href="{r}assets/site.css?v=9">
 <script>try{{if(localStorage.getItem('desktopView')==='1'){{document.documentElement.classList.add('desktop-view');document.querySelector('meta[name=viewport]').setAttribute('content','width=1280')}}}}catch(e){{}}</script>
 {ldtag}
 </head>
@@ -146,7 +167,7 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 
 def book3d(r, img, alt, sm=False):
     return (f'<div class="bookcol"><div class="book3d"><div class="book{" sm" if sm else ""}"><div class="back"></div><div class="pages"></div>'
-            f'<img class="front" src="{r}assets/img/{img}" width="625" height="1000" alt="{alt}"></div></div><div class="floor"></div></div>')
+            f'<img class="front" src="{r}assets/img/{img}" width="1250" height="2026" alt="{alt}"></div></div><div class="floor"></div></div>')
 
 
 VERSES_EN = [
@@ -345,7 +366,7 @@ def home():
 
 def es_strip(r):
     return f"""<section class="es-strip" lang="es"><div class="wrap">
-  <img src="{r}assets/img/el-giro-final-cover.jpg" width="625" height="1000" alt="" loading="lazy">
+  <img src="{r}assets/img/el-giro-final-cover.jpg" width="1250" height="2026" alt="" loading="lazy">
   <p><span class="cap">También en español</span><em>El Giro Final</em>, la edición en español, llegará pronto de En Route Books and Media.</p>
   <a class="btn line" href="{r}es/">Sitio en español</a>
 </div></section>"""
@@ -490,9 +511,10 @@ def about():
     <span class="cap">About Ken</span>
     <h1>Ken Younger</h1>
     <p>{BIO_EN}</p>
-    <div class="btns"><a class="btn" href="{r}contact/">Write to Ken</a><a class="btn line" href="{r}the-final-turn/">The Final Turn</a></div>
+    <div class="btns"><a class="btn" href="{r}contact/">Write to Ken</a><a class="btn line" href="#race">Ken’s race</a></div>
   </div>
-</div></section>"""
+</div></section>
+{race_section(r)}"""
     page(p, "About Ken Younger", "Ken Younger is a disabled U.S. Air Force veteran, marathoner, former SOLT Lay Missionary, and author of The Final Turn.", body, "about", ld=ld)
 
 
@@ -546,8 +568,8 @@ def media():
 <section class="tint"><div class="wrap">
   <span class="cap">Images</span><h2>Covers and photo</h2>
   <div class="downloads">
-    <a href="{r}assets/img/the-final-turn-cover.jpg" download><figure><img src="{r}assets/img/the-final-turn-cover.jpg" width="625" height="1000" alt="The Final Turn cover" loading="lazy"><figcaption>The Final Turn cover</figcaption></figure></a>
-    <a href="{r}assets/img/el-giro-final-cover.jpg" download><figure><img src="{r}assets/img/el-giro-final-cover.jpg" width="625" height="1000" alt="El Giro Final cover" loading="lazy"><figcaption>El Giro Final cover</figcaption></figure></a>
+    <a href="{r}assets/img/the-final-turn-cover.jpg" download><figure><img src="{r}assets/img/the-final-turn-cover.jpg" width="1250" height="2026" alt="The Final Turn cover" loading="lazy"><figcaption>The Final Turn cover</figcaption></figure></a>
+    <a href="{r}assets/img/el-giro-final-cover.jpg" download><figure><img src="{r}assets/img/el-giro-final-cover.jpg" width="1250" height="2026" alt="El Giro Final cover" loading="lazy"><figcaption>El Giro Final cover</figcaption></figure></a>
     <a href="{r}assets/img/ken-younger.jpg" download><figure><img src="{r}assets/img/ken-younger.jpg" width="1705" height="1333" alt="Ken Younger with his grandson" loading="lazy"><figcaption>Author photo</figcaption></figure></a>
   </div>
 </div></section>
