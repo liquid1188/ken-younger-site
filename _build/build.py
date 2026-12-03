@@ -29,7 +29,7 @@ PRAISE_EN = [
  ("Ken Younger’s book about transformation in the Journey synch’s well with the Catholic Church’s teaching. We are all on a pilgrimage rife with meaning. Ken brings this out in practical terms and relates our everyday journey to running a race. God is in the race and at work molding us and shaping us through our life experiences. Thank you Ken for reminding us that we are Victors in life through God’s grace!",
   "Fr. Cedric Pisegna, C.P.", "Passionist priest and media evangelizer"),
  ("After coming home from the Holy Mass, take some time to accept Ken Younger’s invitation in <em>The Final Turn</em> to take a rare quiet look in the mirror of self-examination which makes Ken’s book the fairest of them all. Ken’s insights have assisted me in my spiritual life as a priest. After reading our brother in Christ’s book, you will never pray the Stations of the Cross in the same way but rather see it as a spiritual opportunity to carry your own cross with joy on the sweet sorrowful marathon road to Heaven, our True and Final Home.",
-  "Fr. Nicholas Divine", "Director of Ministry, Holy Name Passionist Retreat Center, Houston"),
+  "Fr. Nicholas Divine, C.P.", "Director of Ministry, Holy Name Passionist Retreat Center, Houston"),
  ("With remarkable honesty and humility, Ken Younger transforms life’s marathon into a moving journey of repentance, reconciliation, and grace. <em>The Final Turn</em> reminds us that Christ’s mercy awaits every soul willing to finish faithfully.",
   "Dr. Sebastian Mahfood, OP", "Author of <em>The Narrative Spirituality of Dante’s Divine Comedy</em>"),
 ]
@@ -43,7 +43,7 @@ PRAISE_ES = [
  ("El libro de Ken Younger sobre la transformación a lo largo del camino de la vida está en plena consonancia con las enseñanzas de la Iglesia católica. Todos estamos en una peregrinación llena de significado. Ken pone esto de manifiesto en términos prácticos y relaciona nuestro caminar cotidiano con una carrera. Dios está presente en esa carrera y obra en nosotros, moldeándonos y formándonos a través de nuestras experiencias vitales. ¡Gracias, Ken, por recordarnos que somos vencedores en la vida por la gracia de Dios!",
   "P. Cedric Pisegna, C.P.", "Sacerdote pasionista y evangelizador en los medios"),
  ("Al regresar a casa después de la Santa Misa, dedique un tiempo a aceptar la invitación que Ken Younger nos hace en <em>El Giro Final</em>: contemplarnos serenamente en el espejo del examen de conciencia, algo poco habitual que convierte su libro en el más hermoso de todos. Las reflexiones de Ken me han ayudado en mi vida espiritual como sacerdote. Después de leer el libro de nuestro hermano en Cristo, nunca volverá a rezar el Vía Crucis de la misma manera, sino que lo verá como una oportunidad espiritual para llevar su propia cruz con alegría por el dulce y doloroso camino del maratón hacia el Cielo, nuestro verdadero y definitivo hogar.",
-  "P. Nicholas Divine", "Director de ministerio, Centro de Retiros Pasionista del Santo Nombre, Houston"),
+  "P. Nicholas Divine, C.P.", "Director de ministerio, Centro de Retiros Pasionista del Santo Nombre, Houston"),
  ("Con admirable sinceridad y humildad, Ken Younger transforma el maratón de la vida en un conmovedor itinerario de arrepentimiento, reconciliación y gracia. <em>El Giro Final</em> nos recuerda que la misericordia de Cristo espera a toda alma dispuesta a llegar fielmente a la meta.",
   "Dr. Sebastian Mahfood, OP", "Autor de <em>The Narrative Spirituality of Dante’s Divine Comedy</em>"),
 ]
@@ -110,7 +110,7 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{r}assets/img/{'el-giro-final' if es else 'the-final-turn'}-cover.jpg">
 <link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/site.css?v=7">
+<link rel="stylesheet" href="{r}assets/site.css?v=8">
 <script>try{{if(localStorage.getItem('desktopView')==='1'){{document.documentElement.classList.add('desktop-view');document.querySelector('meta[name=viewport]').setAttribute('content','width=1280')}}}}catch(e){{}}</script>
 {ldtag}
 </head>
@@ -126,7 +126,7 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 </main>
 <footer class="site-foot"><div class="wrap">
 <div class="cols">
-<div><a class="brand" href="{r}{'es/' if es else ''}">Ken Younger</a><p style="margin-top:14px;max-width:28em">{'Autor de <em>El Giro Final</em> y <em>The Final Turn</em>, publicados por En Route Books and Media.' if es else 'Author of <em>The Final Turn</em> and <em>El Giro Final</em>, published by En Route Books and Media.'}</p></div>
+<div><a class="brand" href="{r}{'es/' if es else ''}">Ken Younger</a><p style="margin-top:14px;max-width:28em">{'Ministerios Volviendo al Hogar. Autor de <em>El Giro Final</em> y <em>The Final Turn</em>, publicados por En Route Books and Media.' if es else 'Turning Towards Home Ministries. Author of <em>The Final Turn</em> and <em>El Giro Final</em>, published by En Route Books and Media.'}</p></div>
 <nav class="fnav" aria-label="Footer">{''.join(links)}</nav>
 </div>
 <div class="small">
@@ -225,6 +225,8 @@ def bib(es=False):
     <dt>{T('Parish','Parroquia')}</dt><dd>{T('Prince of Peace Catholic Community','Comunidad Católica Príncipe de la Paz')}</dd>
     <dt>{T('Service','Servicio')}</dt><dd>{T('U.S. Air Force veteran','Veterano de la Fuerza Aérea de EE. UU.')}</dd>
     <dt>{T('Mission','Misión')}</dt><dd>{T('Former SOLT Lay Missionary','Exmisionero laico de SOLT')}</dd>
+    <dt>{T('Vietnam','Vietnam')}</dt><dd>{T('Phan Rang Air Base, 1969','Base Aérea de Phan Rang, 1969')}</dd>
+    <dt>{T('Marathon','Maratón')}</dt><dd>{T('26.2 miles, 1983','42,2 km, 1983')}</dd>
     <dt>{T('Ministry','Ministerio')}</dt><dd>{T('Hospital and family outreach','Pastoral en hospitales y con familias')}</dd>
   </dl>
 </div>"""
@@ -287,7 +289,7 @@ BIO_SHORT_ES = ("Ken Younger es veterano de la Fuerza Aérea de los Estados Unid
 def finish_band(r):
     return f"""<section class="dark finish"><div class="wrap">
   <div class="finish-sign"><strong>FINISH</strong><em>3:34:42</em></div>
-  <h2>Get your copy of <em>The Final Turn</em>.</h2>
+  <h2>Run the race. Stay the course. Finish faithfully in Christ.</h2>
   <div class="btns"><a class="btn" href="{AMZ_PB}">Paperback · $14.95</a><a class="btn line" href="{AMZ_K}">Kindle · $9.99</a><a class="btn line" href="{AUDIBLE}">Audible · $14.99</a></div>
 </div></section>"""
 
@@ -324,6 +326,11 @@ def home():
     <div class="prose"><p>{DESC_EN[1]}</p><p style="margin:0"><a href="{r}the-final-turn/#course">Run the course, station by station →</a></p></div>
   </div>
   {moves()}
+</div></section>
+
+<section class="tint words"><div class="wrap split" style="align-items:center">
+  <blockquote class="kw"><p>“We all run our own individual and very personal life marathon.”</p><cite>Ken Younger</cite></blockquote>
+  <div class="prose"><span class="cap">In Ken’s words</span><p>“I realized a long time ago that a 26.2-mile marathon, which I actually ran in 1983, had many parallels to my own life. In this guide, I make that comparison and then use Our Lord’s own suffering as a model for all of us. When we open ourselves to Our Lord’s plan for us, He will also provide the joy and peace that we are searching for. The key is to TRUST in Him.”</p><p style="margin:0">At 80, Ken began a new vocation: writing.</p></div>
 </div></section>
 
 <section class="tint" id="ken">{meet(r)}</section>
@@ -439,6 +446,8 @@ def es_home():
   </div>
   {moves(True)}
 </div></section>
+
+<section class="lapis"><div class="wrap"><blockquote class="kw on-dark"><p>“Todos corremos nuestro propio maratón, único y profundamente personal.”</p><cite>Ken Younger</cite></blockquote></div></section>
 
 <section class="tint" id="ken"><div class="wrap ken">
   {visual(r, True)}

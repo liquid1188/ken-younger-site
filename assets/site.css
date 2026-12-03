@@ -299,3 +299,8 @@ html.desktop-view .desk-toggle{display:inline-block}
 .author-card .portrait img{border:0;max-width:none}
 .author-card .portrait{max-width:600px}
 .author-card .portrait figcaption{max-width:none}
+
+.kw{margin:0}.kw p{font:italic 500 clamp(1.7rem,3.2vw,2.6rem)/1.25 var(--disp);color:var(--tw);margin:0 0 14px;text-wrap:balance}
+.kw cite{font:400 .76rem/1 var(--cap);letter-spacing:.18em;text-transform:uppercase;font-style:normal;color:var(--violet)}
+.kw.on-dark{text-align:center}.kw.on-dark p{color:#fff}.kw.on-dark cite{color:var(--gold-2)}
+.words + #ken{padding-top:0}
