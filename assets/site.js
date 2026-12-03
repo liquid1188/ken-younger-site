@@ -1,29 +1,83 @@
-(function(){
-  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
-  if(btn){btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)})}
+{
+  const root=document.documentElement, es=root.lang==='es';
+  const T=(en,sp)=>es?sp:en;
+  // menu
+  const btn=document.querySelector('.menu-btn'), nav=document.getElementById('nav');
+  if(btn) btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
   // desktop view toggle
-  var t=document.querySelector('.desk-toggle'),root=document.documentElement,es=root.lang==='es';
-  function label(){if(t)t.textContent=root.classList.contains('desktop-view')?(es?'Ver versión móvil':'View mobile version'):(es?'Ver versión de escritorio':'View desktop version')}
+  const t=document.querySelector('.desk-toggle');
+  const label=()=>{if(t)t.textContent=root.classList.contains('desktop-view')?T('View mobile version','Ver versión móvil'):T('View desktop version','Ver versión de escritorio')};
   label();
-  if(t)t.addEventListener('click',function(){var on=!root.classList.contains('desktop-view');
+  if(t) t.addEventListener('click',()=>{const on=!root.classList.contains('desktop-view');
     try{localStorage.setItem('desktopView',on?'1':'0')}catch(e){}
     root.classList.toggle('desktop-view',on);
     document.querySelector('meta[name=viewport]').setAttribute('content',on?'width=1280':'width=device-width, initial-scale=1');label()});
-  // contact form (Web3Forms, Ken's own key)
-  document.querySelectorAll('.contact-form').forEach(function(f){f.addEventListener('submit',function(ev){
-    ev.preventDefault();var note=f.querySelector('.form-note');
-    if(f.access_key.value.indexOf('KEN_')===0){note.textContent=es?'El formulario se activará pronto.':'This form goes live once the site launches.';return}
-    note.textContent=es?'Enviando…':'Sending…';
-    fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){
-      note.textContent=d.success?(es?'Gracias. Su mensaje fue enviado.':'Thank you. Your message was sent.'):(es?'No se pudo enviar. Intente de nuevo.':'Something went wrong. Please try again.');if(d.success)f.reset()})
-    .catch(function(){note.textContent=es?'No se pudo enviar.':'Something went wrong.'})})});
-  // course rail: mile markers placed by section position, violet fill tracks scroll
-  var rail=document.querySelector('.rail');if(!rail)return;
-  var secs=[].slice.call(document.querySelectorAll('[data-mile]')),fill=rail.querySelector('.fill'),marks=[];
-  secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.mile==='26.2'?'26.2':s.dataset.mile;if(s.dataset.mile==='26.2')a.className='fin';rail.appendChild(a);marks.push(a)});
-  function place(){var H=document.documentElement.scrollHeight-innerHeight,h=rail.clientHeight;
-    secs.forEach(function(s,i){var p=Math.min(1,Math.max(0,(s.offsetTop-80)/H));marks[i].style.top=(p*h)+'px'});update()}
-  function update(){var H=document.documentElement.scrollHeight-innerHeight,p=H>0?scrollY/H:0;fill.style.height=(p*rail.clientHeight)+'px';
-    secs.forEach(function(s,i){marks[i].classList.toggle('on',scrollY+innerHeight*.4>=s.offsetTop)})}
-  addEventListener('scroll',update,{passive:true});addEventListener('resize',place);addEventListener('load',place);place();
-})();
+
+  // forms (Web3Forms, Ken's own key once he has one)
+  document.querySelectorAll('form.w3f').forEach(f=>f.addEventListener('submit',ev=>{
+    ev.preventDefault(); const note=f.querySelector('.form-note');
+    if(f.access_key.value.startsWith('KEN_')){note.textContent=T('Thank you. This form goes live when the site launches.','Gracias. Este formulario se activará cuando se lance el sitio.');return}
+    note.textContent=T('Sending…','Enviando…');
+    fetch(f.action,{method:'POST',body:new FormData(f)}).then(r=>r.json()).then(d=>{
+      note.textContent=d.success?T('Thank you. Your message was sent.','Gracias. Su mensaje fue enviado.'):T('Something went wrong. Please try again.','No se pudo enviar. Intente de nuevo.'); if(d.success)f.reset()})
+      .catch(()=>{note.textContent=T('Something went wrong. Please try again.','No se pudo enviar. Intente de nuevo.')})}));
+
+  // copy buttons (media kit bios)
+  document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+    const txt=b.parentElement.querySelector('.bio-text').innerText;
+    navigator.clipboard.writeText(txt).then(()=>{b.textContent=T('Copied','Copiado');setTimeout(()=>b.textContent=T('Copy','Copiar'),1800)}).catch(()=>{})}));
+
+  // endorsement tabs
+  document.querySelectorAll('.praise').forEach(box=>{
+    const tabs=[...box.querySelectorAll('[role=tab]')];
+    const show=(i,focus)=>{tabs.forEach((tb,j)=>{const on=i===j;tb.setAttribute('aria-selected',on);tb.tabIndex=on?0:-1;document.getElementById(tb.getAttribute('aria-controls')).hidden=!on});if(focus)tabs[i].focus()};
+    tabs.forEach((tb,i)=>{tb.addEventListener('click',()=>show(i));tb.addEventListener('keydown',e=>{
+      if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();show((i+1)%tabs.length,true)}
+      if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();show((i+tabs.length-1)%tabs.length,true)}})});
+  });
+
+  // course map: the fourteen Stations of the Cross along a marathon route
+  document.querySelectorAll('.map').forEach(map=>{
+    const names=JSON.parse(map.querySelector('script[type="application/json"]').textContent);
+    const RN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'];
+    const box=map.querySelector('.map-svg'), card=map.querySelector('.station-card');
+    const mq=matchMedia('(max-width:700px)'); const NS='http://www.w3.org/2000/svg';
+    let cur=-1, L=0, prog, marks=[], timer=null, seen=false;
+    const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+    function draw(){
+      const v=mq.matches, W=v?360:1000, H=v?920:300;
+      const d=v?'M60 46 V826 A60 60 0 0 0 180 826 V94 A60 60 0 0 1 300 94 V874':'M40 50 H920 A50 50 0 0 1 920 150 H80 A50 50 0 0 0 80 250 H960';
+      const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'group','aria-label':T('Course map of the fourteen Stations of the Cross','Mapa del recorrido de las catorce estaciones del Vía Crucis')});
+      const road=el('path',{d,class:'road'}); svg.append(road, el('path',{d,class:'centre'}));
+      prog=el('path',{d,class:'prog'}); svg.append(prog);
+      box.replaceChildren(svg); L=road.getTotalLength();
+      prog.style.strokeDasharray=L; prog.style.strokeDashoffset=L;
+      const s=road.getPointAtLength(0), f=road.getPointAtLength(L);
+      svg.append(el('text',{x:v?s.x:s.x-6,y:s.y-26,class:'flag','text-anchor':v?'middle':'start'}));svg.lastChild.textContent=T('START','SALIDA');
+      svg.append(el('text',{x:v?f.x:f.x+6,y:f.y+(v?38:40),class:'flag fin','text-anchor':v?'middle':'end'}));svg.lastChild.textContent=T('FINISH','META');
+      marks=names.map((nm,i)=>{const p=road.getPointAtLength(L*(i+1)/15);
+        const g=el('g',{class:'st',tabindex:0,role:'button','aria-label':`${T('Station','Estación')} ${RN[i]}: ${nm}`,transform:`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`});
+        g.append(el('circle',{r:16}));const tx=el('text',{});tx.textContent=RN[i];g.append(tx);
+        g.addEventListener('click',()=>{stop();go(i)});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stop();go(i)}});
+        svg.append(g);return g});
+      if(cur>=0)go(cur,true);
+    }
+    function go(i,instant){
+      cur=i; if(instant)prog.style.transition='none';
+      prog.style.strokeDashoffset=L*(1-(i+1)/15);
+      if(instant){prog.getBoundingClientRect();prog.style.transition=''}
+      marks.forEach((m,j)=>{m.classList.toggle('on',j===i);m.classList.toggle('passed',j<i)});
+      card.querySelector('.rn').textContent=RN[i];
+      card.querySelector('h3').textContent=names[i];
+      card.querySelector('.of').textContent=T(`Station ${i+1} of 14`,`Estación ${i+1} de 14`);
+    }
+    function stop(){if(timer){clearInterval(timer);timer=null}}
+    function run(){stop();let i=0;go(0);timer=setInterval(()=>{i++;if(i>13){stop();return}go(i)},matchMedia('(prefers-reduced-motion:reduce)').matches?1800:1100)}
+    card.querySelector('.prev').addEventListener('click',()=>{stop();go(Math.max(0,cur-1))});
+    card.querySelector('.next').addEventListener('click',()=>{stop();go(Math.min(13,cur+1))});
+    card.querySelector('.run').addEventListener('click',run);
+    map.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();go(Math.min(13,cur+1))}if(e.key==='ArrowLeft'){stop();go(Math.max(0,cur-1))}});
+    draw(); mq.addEventListener('change',draw);
+    new IntersectionObserver((en,ob)=>{if(en[0].isIntersecting&&!seen){seen=true;ob.disconnect();go(0)}},{threshold:.4}).observe(map);
+  });
+}
