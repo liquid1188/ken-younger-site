@@ -107,7 +107,7 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{r}assets/img/{'el-giro-final' if es else 'the-final-turn'}-cover.jpg">
 <link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/site.css?v=2">
+<link rel="stylesheet" href="{r}assets/site.css?v=3">
 <script>try{{if(localStorage.getItem('desktopView')==='1'){{document.documentElement.classList.add('desktop-view');document.querySelector('meta[name=viewport]').setAttribute('content','width=1280')}}}}catch(e){{}}</script>
 {ldtag}
 </head>
@@ -132,7 +132,7 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 <span>{'Sitio por' if es else 'Site by'} <a href="https://lickitysplitweb.com">Lickity Split Web Design</a></span>
 </div>
 </div></footer>
-<script src="{r}assets/site.js?v=2" defer></script>
+<script src="{r}assets/site.js?v=3" defer></script>
 </body>
 </html>
 """
@@ -353,7 +353,7 @@ def book_page():
   <div class="faq">{faq_html}</div>
 </div></section>
 
-<section class="dark"><div class="wrap split" style="align-items:center">
+<section class="lapis"><div class="wrap split" style="align-items:center">
   <div><span class="cap">About the author</span><h2>Ken Younger</h2><p>{BIO_SHORT}</p><div class="btns"><a class="btn line" href="{r}about/">Read Ken’s story</a></div></div>
   {book3d(r, "el-giro-final-cover.jpg", "El Giro Final de Ken Younger", sm=True)}
 </div></section>"""
@@ -397,7 +397,7 @@ def giro_page():
   {praise_grid(PRAISE_ES)}
 </div></section>
 
-<section class="dark"><div class="wrap split" style="align-items:center">
+<section class="lapis"><div class="wrap split" style="align-items:center">
   <div><span class="cap">Sobre el autor</span><h2>Ken Younger</h2><p>{BIO_ES}</p></div>
   {book3d(r, "the-final-turn-cover.jpg", "The Final Turn de Ken Younger", sm=True)}
 </div></section>"""

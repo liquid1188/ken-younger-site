@@ -45,8 +45,8 @@
     let cur=-1, L=0, prog, marks=[], timer=null, seen=false;
     const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
     function draw(){
-      const v=mq.matches, W=v?360:1000, H=v?920:300;
-      const d=v?'M60 46 V826 A60 60 0 0 0 180 826 V94 A60 60 0 0 1 300 94 V874':'M40 50 H920 A50 50 0 0 1 920 150 H80 A50 50 0 0 0 80 250 H960';
+      const v=mq.matches, W=v?360:1000, H=v?660:300;
+      const d=v?'M60 46 V566 A60 60 0 0 0 180 566 V94 A60 60 0 0 1 300 94 V614':'M40 50 H920 A50 50 0 0 1 920 150 H80 A50 50 0 0 0 80 250 H960';
       const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'group','aria-label':T('Course map of the fourteen Stations of the Cross','Mapa del recorrido de las catorce estaciones del Vía Crucis')});
       const road=el('path',{d,class:'road'}); svg.append(road, el('path',{d,class:'centre'}));
       prog=el('path',{d,class:'prog'}); svg.append(prog);
