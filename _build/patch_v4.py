@@ -16,7 +16,7 @@ def meet(r, es=False):
     cap = T("Ken with his grandson, Christopher Younger.", "Ken con su nieto, Christopher Younger.")
     link = f'<a class="btn line" href="{r}about/">More about Ken</a>' if not es else ""
     return f"""<div class="wrap author-card">
-  <figure class="portrait"><img src="{r}assets/img/ken-younger.jpg" width="1705" height="1333" alt="{cap[:-1]}" loading="lazy"><figcaption>{cap}</figcaption></figure>
+  <figure class="portrait"><img src="{r}assets/img/ken-younger.jpg" width="2000" height="1564" alt="{cap[:-1]}" loading="lazy"><figcaption>{cap}</figcaption></figure>
   <div><span class="cap">{T('The author','El autor')}</span><h2>{T('Meet Ken Younger','Conozca a Ken Younger')}</h2><p>{BIO_SHORT_ES if es else BIO_SHORT}</p>{link}</div>
 </div>"""
 

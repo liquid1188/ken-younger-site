@@ -155,7 +155,7 @@ def book_page():
 </div></section>
 
 <section class="tint"><div class="wrap author-card">
-  <img src="{r}assets/img/ken-younger.jpg" width="1705" height="1333" alt="Ken Younger with his grandson, Christopher Younger" loading="lazy">
+  <img src="{r}assets/img/ken-younger.jpg" width="2000" height="1564" alt="Ken Younger with his grandson, Christopher Younger" loading="lazy">
   <div><span class="cap">About the author</span><h2>Ken Younger</h2><p>{BIO_SHORT}</p><a class="btn line" href="{r}about/">Read Ken’s story</a></div>
 </div></section>"""
     page(p, "The Final Turn · Ken Younger", "The Final Turn by Ken Younger: a 14-station spiritual guide to self-examination, reconciliation, and preparing for eternity. Paperback, Kindle, and Audible.", body, "book", ld=BOOK_LD)

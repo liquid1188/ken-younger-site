@@ -283,7 +283,7 @@ def bib(es=False):
 
 def visual(r, es=False):
     cap = "Ken con su nieto, Christopher Younger." if es else "Ken with his grandson, Christopher Younger."
-    return (f'<div class="ken-visual"><figure class="portrait"><img src="{r}assets/img/ken-younger.jpg" width="1705" height="1333" alt="{cap[:-1]}" loading="lazy">'
+    return (f'<div class="ken-visual"><figure class="portrait"><img src="{r}assets/img/ken-younger.jpg" width="2000" height="1564" alt="{cap[:-1]}" loading="lazy">'
             f'<figcaption>{cap}</figcaption></figure>{bib(es)}</div>')
 
 
@@ -348,7 +348,7 @@ def meet(r, es=False):
     cap = T("Ken with his grandson, Christopher Younger.", "Ken con su nieto, Christopher Younger.")
     link = f'<a class="btn line" href="{r}about/">More about Ken</a>' if not es else ""
     return f"""<div class="wrap author-card">
-  <figure class="portrait"><img src="{r}assets/img/ken-younger.jpg" width="1705" height="1333" alt="{cap[:-1]}" loading="lazy"><figcaption>{cap}</figcaption></figure>
+  <figure class="portrait"><img src="{r}assets/img/ken-younger.jpg" width="2000" height="1564" alt="{cap[:-1]}" loading="lazy"><figcaption>{cap}</figcaption></figure>
   <div><span class="cap">{T('The author','El autor')}</span><h2>{T('Meet Ken Younger','Conozca a Ken Younger')}</h2><p>{BIO_SHORT_ES if es else BIO_SHORT}</p>{link}</div>
 </div>"""
 
@@ -598,7 +598,7 @@ def media():
   <div class="downloads">
     <a href="{r}assets/img/the-final-turn-cover.jpg" download><figure><img src="{r}assets/img/the-final-turn-cover.jpg" width="1250" height="2026" alt="The Final Turn cover" loading="lazy"><figcaption>The Final Turn cover</figcaption></figure></a>
     <a href="{r}assets/img/el-giro-final-cover.jpg" download><figure><img src="{r}assets/img/el-giro-final-cover.jpg" width="1250" height="2026" alt="El Giro Final cover" loading="lazy"><figcaption>El Giro Final cover</figcaption></figure></a>
-    <a href="{r}assets/img/ken-younger.jpg" download><figure><img src="{r}assets/img/ken-younger.jpg" width="1705" height="1333" alt="Ken Younger with his grandson" loading="lazy"><figcaption>Author photo</figcaption></figure></a>
+    <a href="{r}assets/img/ken-younger.jpg" download><figure><img src="{r}assets/img/ken-younger.jpg" width="2000" height="1564" alt="Ken Younger with his grandson" loading="lazy"><figcaption>Author photo</figcaption></figure></a>
   </div>
 </div></section>
 
