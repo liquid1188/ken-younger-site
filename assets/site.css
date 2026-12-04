@@ -83,6 +83,8 @@ section{padding:clamp(64px,9vw,120px) 0}
 .praised b{flex-basis:100%;font:400 .72rem/1 var(--cap);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 @media (max-width:600px){.praised{justify-content:flex-start;gap:4px 18px}}
 .praised a{color:#e5dcc6;text-decoration:none}.praised a:hover{color:var(--gold-2)}
+.praised{justify-content:flex-start;gap:6px 0}.praised a{padding:0 22px;border-left:1px solid rgba(226,176,74,.45)}.praised b+a,.praised a.row-start{padding-left:0;border-left:0}
+@media (max-width:600px){.praised a,.praised a.row-start{flex-basis:100%;padding:9px 0;border-left:0;border-top:1px solid rgba(226,176,74,.3)}.praised b+a{border-top:0;padding-top:2px}}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero .bookcol{order:-1}}
 
 /* 3D book */

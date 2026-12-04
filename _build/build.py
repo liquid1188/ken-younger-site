@@ -150,6 +150,8 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="{r}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">

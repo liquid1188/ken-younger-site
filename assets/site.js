@@ -81,3 +81,8 @@
     new IntersectionObserver((en,ob)=>{if(en[0].isIntersecting&&!seen){seen=true;ob.disconnect();go(0)}},{threshold:.4}).observe(map);
   });
 }
+
+/* endorser names: no divider before the first name on each line */
+(function(){const strips=document.querySelectorAll('.praised');if(!strips.length)return;
+const mark=()=>strips.forEach(st=>{let top=null;st.querySelectorAll('a').forEach(a=>{a.classList.remove('row-start');});st.querySelectorAll('a').forEach(a=>{const y=a.offsetTop;if(top!==null&&y>top+4)a.classList.add('row-start');top=y;});});
+mark();addEventListener('resize',mark);if(document.fonts)document.fonts.ready.then(mark);})();
