@@ -69,7 +69,7 @@
       marks.forEach((m,j)=>{m.classList.toggle('on',j===i);m.classList.toggle('passed',j<i)});
       card.querySelector('.rn').textContent=RN[i];
       card.querySelector('h3').textContent=names[i];
-      card.querySelector('.of').innerHTML=T(`Station ${i+1} of 14`,`Estación ${i+1} de 14`)+' · <span class="mi"></span>';card.querySelector('.mi').textContent=data[i].m;card.querySelector('.verse').textContent=data[i].v;card.querySelector('.ref').textContent=data[i].r;
+      card.querySelector('.of').innerHTML=T(`Station ${i+1} of 14`,`Estación ${i+1} de 14`)+' · <span class="mi"></span>';card.querySelector('.mi').textContent=data[i].m;card.querySelector('.verse').textContent=data[i].v;{const ch=card.querySelector('.chap');if(ch)ch.textContent=data[i].c||''}card.querySelector('.ref').textContent=data[i].r;
     }
     function stop(){if(timer){clearInterval(timer);timer=null}}
     function run(){stop();let i=0;go(0);timer=setInterval(()=>{i++;if(i>13){stop();return}go(i)},matchMedia('(prefers-reduced-motion:reduce)').matches?1800:1100)}

@@ -82,22 +82,49 @@ ALT = {"": "es/", "the-final-turn": "el-giro-final/", "es": "", "el-giro-final":
 
 
 RACE = [
- ("1969", "Phan Rang Air Base, Republic of Vietnam", [("race-airman-1969.jpg",1000,1085),("race-phan-rang-1969.jpg",1000,1587),("race-crash-1969.jpg",1200,800),("race-airmen-1969.jpg",1200,900)]),
- ("1983", "The marathon, 26.2 miles", [("race-runner-1983.jpg",1100,1100)]),
- ("", "Profound struggles", [("race-bottles.jpg",900,900),("race-nightstand.jpg",900,900)]),
- ("", "A hard-fought return to God’s grace", [("race-jesus-child.jpg",705,1066),("race-crucifixion.jpg",706,1066),("race-madonna.jpg",736,1312)]),
- ("At 80", "A new vocation: writing", [("the-final-turn-cover.jpg",1250,2026)]),
+ ("1969", "Phan Rang Air Base, Republic of Vietnam", [
+   ("sk-air-base-night.jpg","Lord, I need you, now."),
+   ("sk-perimeter.jpg","Phan Rang, Vietnam, 1969. Base perimeter security (volunteer)."),
+   ("sk-rockets.jpg","Is it over, yet? (Almost nightly rocket attacks.)"),
+   ("sk-casualties.jpg","The casualties of war."),
+   ("sk-hooch.jpg","Home sweet home."),
+   ("sk-be-ready.jpg","In God’s name, be ready."),
+   ("sk-cap.jpg","I would do it all over, again.")]),
+ ("1983", "The marathon, 26.2 miles", [
+   ("sk-race-on.jpg","The race is on.")]),
+ ("", "Profound struggles", [
+   ("sk-medication.jpg","Where is my medication?"),
+   ("sk-splinter.jpg","It’s just a splinter, Lord, but help me.")]),
+ ("", "A hard-fought return to God’s grace", [
+   ("sk-hold-him.jpg","Jesus, hold him, just like you hold me."),
+   ("sk-never-alone.jpg","I was never alone, not for a moment."),
+   ("sk-mother.jpg","Thank you for being my mother, too.")]),
+ ("", "Family, across the ocean", [
+   ("sk-worthwhile.jpg","Love makes it all worthwhile."),
+   ("sk-family-garden.jpg","It makes it all worthwhile. My wife, granddaughter, and step-daughter."),
+   ("sk-spanish-crew.jpg","My Spanish crew. My step-sons and daughter."),
+   ("sk-worlds-apart.jpg","Worlds apart, but in the heart. (Mom, you did well.)"),
+   ("sk-support.jpg","My wife, Ines, my sister, Mary (my number one writing fan), and brother-in-law, Wayne.")]),
+ ("At 80", "A new vocation: writing", [
+   ("sk-finish.jpg","In God’s strength, I will make it."),
+   ("the-final-turn-cover.jpg","The Final Turn, 2026.")]),
 ]
 
 
 def race_section(r):
+    from PIL import Image
     rows = []
     for yr, title, imgs in RACE:
-        figs = "".join(f'<figure><img src="{r}assets/img/{f}" width="{w}" height="{h}" alt="Drawing: {title}" loading="lazy"></figure>' for f, w, h in imgs)
-        rows.append(f'<li class="leg"><div class="leg-head"><span class="yr">{yr}</span><h3>{title}</h3></div><div class="leg-imgs n{len(imgs)}">{figs}</div></li>')
+        figs = []
+        for f, cap in imgs:
+            w, h = Image.open(os.path.join(ROOT, "assets/img", f)).size
+            figs.append(f'<figure><img src="{r}assets/img/{f}" width="{w}" height="{h}" alt="Drawing: {html.escape(cap)}" loading="lazy"><figcaption>{cap}</figcaption></figure>')
+        n = len(imgs); cls = f"n{n}" if n <= 3 else "many"
+        rows.append(f'<li class="leg"><div class="leg-head"><span class="yr">{yr}</span><h3>{title}</h3></div><div class="leg-imgs {cls}">{"".join(figs)}</div></li>')
     return f"""<section class="tint" id="race"><div class="wrap">
   <span class="cap">Ken’s race</span>
-  <h2 style="margin-bottom:clamp(28px,4vw,48px)">The long road to <em>The Final Turn</em></h2>
+  <h2 style="margin-bottom:12px">The long road to <em>The Final Turn</em></h2>
+  <p class="race-note">Ken’s life in sketches, with his own captions.</p>
   <ol class="legs">{''.join(rows)}</ol>
 </div></section>"""
 
@@ -186,6 +213,7 @@ VERSES_EN = [
  ("He came therefore and took away the body of Jesus.", "John 19:38"),
  ("Now there was in the place where he was crucified, a garden; and in the garden a new sepulchre, wherein no man yet had been laid.", "John 19:41"),
 ]
+CHAPTERS_EN = ["The Starting Line","The Weight of the Wood","Grace in the Gravel","The Power of Presence","It’s Only Spilled Milk","Taking Action and Effecting Positive Change","Lessons to be Learned by All of Us","Weep for Yourselves","Simply, Our Holy Mass","Leaving the Altar for the World","Pinned Down","Total Surrender","Arms of the Mother","The Finish Line"]
 REFS_ES = ["Mt 27,26","Jn 19,17","Is 53,6","Lc 2,35","Lc 23,26","Is 53,2","Sal 22,7","Lc 23,28","Is 53,7","Sal 22,19","Lc 23,33","Lc 23,46","Jn 19,38","Jn 19,41"]
 
 
@@ -196,22 +224,22 @@ def course(es=False):
     for i, n in enumerate(names):
         mile = round(26.2 * (i + 1) / 15, 1)
         if es:
-            data.append({"n": n, "v": "", "r": "Lectura: " + REFS_ES[i], "m": f"Kilómetro {round(42.2 * (i + 1) / 15, 1)} de 42,2".replace(".", ",", 1)})
+            data.append({"n": n, "v": "", "r": "Lectura: " + REFS_ES[i], "m": f"Kilómetro {round(42.2 * (i + 1) / 15, 1)} de 42,2".replace(".", ",", 1), "c": ""})
         else:
             v, ref = VERSES_EN[i]
-            data.append({"n": n, "v": f"“{v}”", "r": ref, "m": f"Mile {mile} of 26.2"})
-    items = "".join(f"<li>{RN[i]}. {d['n']}</li>" for i, d in enumerate(data))
+            data.append({"n": n, "v": f"“{v}”", "r": ref, "m": f"Mile {mile} of 26.2", "c": f"Chapter {i+1}: {CHAPTERS_EN[i]}"})
+    items = "".join(f"<li>{RN[i]}. {d['n']}{(' · ' + d['c']) if d['c'] else ''}</li>" for i, d in enumerate(data))
     d0 = data[0]
     return f"""<div class="map">
   <script type="application/json">{json.dumps(data, ensure_ascii=False)}</script>
   <div class="map-svg"><noscript><ol>{items}</ol></noscript></div>
   <div class="station-card" aria-live="polite">
     <div class="rn">I</div>
-    <div><span class="of">{T('Station 1 of 14','Estación 1 de 14')} · <span class="mi">{d0['m']}</span></span><h3>{d0['n']}</h3><p class="verse">{d0['v']}</p><span class="ref">{d0['r']}</span></div>
+    <div><span class="of">{T('Station 1 of 14','Estación 1 de 14')} · <span class="mi">{d0['m']}</span></span><h3>{d0['n']}</h3><p class="chap">{d0['c']}</p><p class="verse">{d0['v']}</p><span class="ref">{d0['r']}</span></div>
     <div class="ctl"><button class="prev" type="button" aria-label="{T('Previous station','Estación anterior')}">←</button><button class="next" type="button" aria-label="{T('Next station','Estación siguiente')}">→</button><button class="run" type="button">{T('Run the course','Recorrer')}</button></div>
   </div>
 </div>
-<p class="map-note">{T('The fourteen Stations of the Cross set along a 26.2-mile course, each with its Scripture (Douay-Rheims). Tap a station, use the arrows, or run the whole course.','Las catorce estaciones del Vía Crucis a lo largo de un maratón de 42,2 kilómetros, cada una con su lectura bíblica. Toque una estación o recorra todo el camino.')}</p>"""
+<p class="map-note">{T('The fourteen Stations of the Cross set along a 26.2-mile course, each with its Scripture (Douay-Rheims) and the chapter of the book that runs with it. Tap a station, use the arrows, or run the whole course.','Las catorce estaciones del Vía Crucis a lo largo de un maratón de 42,2 kilómetros, cada una con su lectura bíblica. Toque una estación o recorra todo el camino.')}</p>"""
 
 
 def moves(es=False):
