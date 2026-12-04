@@ -160,7 +160,7 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{r}assets/img/{'el-giro-final' if es else 'the-final-turn'}-cover.jpg">
 <link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/site.css?v=9">
+<link rel="stylesheet" href="{r}assets/site.css?v=10">
 <script>try{{if(localStorage.getItem('desktopView')==='1'){{document.documentElement.classList.add('desktop-view');document.querySelector('meta[name=viewport]').setAttribute('content','width=1280')}}}}catch(e){{}}</script>
 {ldtag}
 </head>
@@ -176,7 +176,7 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 </main>
 <footer class="site-foot"><div class="wrap">
 <div class="cols">
-<div><a class="brand" href="{r}{'es/' if es else ''}">Ken Younger</a><p style="margin-top:14px;max-width:28em">{'Ministerios Volviendo al Hogar. Autor de <em>El Giro Final</em> y <em>The Final Turn</em>, publicados por En Route Books and Media.' if es else 'Turning Towards Home Ministries. Author of <em>The Final Turn</em> and <em>El Giro Final</em>, published by En Route Books and Media.'}</p></div>
+<div><a class="brand" href="{r}{'es/' if es else ''}">Ken Younger</a><p style="margin-top:14px;max-width:28em">{'Ministerios Volviendo al Hogar. Autor de <em>El Giro Final</em> y <em>The Final Turn</em>, publicados por En Route Books and Media.' if es else 'Turning Towards Home Ministries. Author of <em>The Final Turn</em> and <em>El Giro Final</em>, published by En Route Books and Media.'}</p><a class="foot-lr" href="https://www.liferunners.org/"><span>{'Ken apoya a' if es else 'Ken supports'}</span><img src="{r}assets/img/life-runners-logo-white.png" width="650" height="383" alt="LIFE Runners" loading="lazy"></a></div>
 <nav class="fnav" aria-label="Footer">{''.join(links)}</nav>
 </div>
 <div class="small">
@@ -185,7 +185,7 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 <span>{'Sitio por' if es else 'Site by'} <a href="https://lickitysplitweb.com">Lickity Split Web Design</a></span>
 </div>
 </div></footer>
-<script src="{r}assets/site.js?v=6" defer></script>
+<script src="{r}assets/site.js?v=7" defer></script>
 </body>
 </html>
 """
@@ -545,7 +545,7 @@ def about():
 </div></section>
 {race_section(r)}
 <section id="life-runners"><div class="wrap lent">
-  <div class="date"><em>A team Ken supports</em>Remember the Unborn</div>
+  <div class="lr-mark"><em>A team Ken supports</em><a href="https://www.liferunners.org/"><img src="{r}assets/img/life-runners-logo.png" width="650" height="381" alt="LIFE Runners"></a><span>Remember the Unborn</span></div>
   <div>
     <h2>Running for life with LIFE Runners</h2>
     <p>Ken supports LIFE Runners, which describes itself as the world’s largest pro-life team. Its members wear the “REMEMBER The Unborn” jersey as a public witness for life.</p>
