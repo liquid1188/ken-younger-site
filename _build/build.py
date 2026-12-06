@@ -149,8 +149,8 @@ def page(path, title, desc, body, current, lang="en", ld=None):
     en_href = here if not es else (r + ALT.get(path, "")) or "./"
     es_href = here if es else r + ALT.get(path, "es/")
     lang_sw = (f'<div class="lang-sw" role="group" aria-label="{"Idioma" if es else "Language"}">'
-               f'<a href="{en_href}" lang="en" hreflang="en" title="English site, The Final Turn"{"" if es else ' aria-current="true"'}><span class="lg">English</span><span class="sh">EN</span></a>'
-               f'<a href="{es_href}" lang="es" hreflang="es" title="Sitio en español, El Giro Final"{' aria-current="true"' if es else ""}><span class="lg">Español</span><span class="sh">ES</span></a></div>')
+               f'<a href="{en_href}" lang="en" hreflang="en" title="English site, The Final Turn" aria-label="English"{"" if es else ' aria-current="true"'}><span class="lg">English</span><span class="sh">EN</span></a>'
+               f'<a href="{es_href}" lang="es" hreflang="es" title="Sitio en español, El Giro Final" aria-label="Español"{' aria-current="true"' if es else ""}><span class="lg">Español</span><span class="sh">ES</span></a></div>')
     ldtag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ""
     doc = f"""<!doctype html>
 <html lang="{lang}">
@@ -165,7 +165,7 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="https://kenyoungerauthor.com/assets/img/{'el-giro-final' if es else 'the-final-turn'}-cover.jpg">
 <link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/site.css?v=11">
+<link rel="stylesheet" href="{r}assets/site.css?v=12">
 <script>try{{if(localStorage.getItem('desktopView')==='1'){{document.documentElement.classList.add('desktop-view');document.querySelector('meta[name=viewport]').setAttribute('content','width=1280')}}}}catch(e){{}}</script>
 {ldtag}
 </head>
