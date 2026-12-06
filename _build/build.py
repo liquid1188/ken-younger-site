@@ -140,11 +140,17 @@ def page(path, title, desc, body, current, lang="en", ld=None):
         c = f' class="{cls}"' if cls else ""
         return f'<a href="{href if href.startswith("http") else r + href}"{cur}{c}>{label}</a>'
     if es:
-        links = [a("el-giro-final/","El libro","book"),a("es/#ken","Sobre Ken","about"),a("es/#parroquias","Parroquias","par"),a("es/#contacto","Contacto","contact"),a(ALT.get(path, ""),"English","en","lang")]
+        links = [a("el-giro-final/","El libro","book"),a("es/#ken","Sobre Ken","about"),a("es/#parroquias","Parroquias","par"),a("es/#contacto","Contacto","contact")]
         cta = a(ER_GF,"Comprar el libro","x","buy")
     else:
-        links = [a("the-final-turn/","The Book","book"),a("about/","About Ken","about"),a("parishes/","Parishes &amp; Groups","par"),a("media/","Media","media"),a("contact/","Contact","contact"),a(ALT.get(path, "es/"),"Español","es","lang")]
+        links = [a("the-final-turn/","The Book","book"),a("about/","About Ken","about"),a("parishes/","Parishes &amp; Groups","par"),a("media/","Media","media"),a("contact/","Contact","contact")]
         cta = a(AMZ_PB,"Buy the book","x","buy")
+    here = r + (path.rstrip("/") + "/" if path else "") or "./"
+    en_href = here if not es else (r + ALT.get(path, "")) or "./"
+    es_href = here if es else r + ALT.get(path, "es/")
+    lang_sw = (f'<div class="lang-sw" role="group" aria-label="{"Idioma" if es else "Language"}">'
+               f'<a href="{en_href}" lang="en" hreflang="en" title="English site, The Final Turn"{"" if es else ' aria-current="true"'}><span class="lg">English</span><span class="sh">EN</span></a>'
+               f'<a href="{es_href}" lang="es" hreflang="es" title="Sitio en español, El Giro Final"{' aria-current="true"' if es else ""}><span class="lg">Español</span><span class="sh">ES</span></a></div>')
     ldtag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ""
     doc = f"""<!doctype html>
 <html lang="{lang}">
@@ -159,7 +165,7 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="https://kenyoungerauthor.com/assets/img/{'el-giro-final' if es else 'the-final-turn'}-cover.jpg">
 <link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/site.css?v=10">
+<link rel="stylesheet" href="{r}assets/site.css?v=11">
 <script>try{{if(localStorage.getItem('desktopView')==='1'){{document.documentElement.classList.add('desktop-view');document.querySelector('meta[name=viewport]').setAttribute('content','width=1280')}}}}catch(e){{}}</script>
 {ldtag}
 </head>
@@ -167,8 +173,9 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 <a class="skip" href="#main">{'Saltar al contenido' if es else 'Skip to content'}</a>
 <header class="site-head"><div class="wrap">
 <a class="brand" href="{r}{'es/' if es else ''}">Ken Younger<small>{'Autor de El Giro Final' if es else 'Author of The Final Turn'}</small></a>
-<button class="menu-btn" aria-expanded="false" aria-controls="nav">{'Menú' if es else 'Menu'}</button>
 <nav class="nav" id="nav">{''.join(links)}{cta}</nav>
+{lang_sw}
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">{'Menú' if es else 'Menu'}</button>
 </div></header>
 <main id="main">
 {body}
