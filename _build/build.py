@@ -78,7 +78,7 @@ BOOK_LD = {"@context":"https://schema.org","@type":"Book",
    {"@type":"Book","bookFormat":"https://schema.org/AudiobookFormat","offers":{"@type":"Offer","price":"14.99","priceCurrency":"USD","url":AUDIBLE}}]}
 
 
-ALT = {"": "es/", "the-final-turn": "el-giro-final/", "es": "", "el-giro-final": "the-final-turn/"}
+ALT = {"": "es/", "the-final-turn": "el-giro-final/", "es": "", "el-giro-final": "the-final-turn/", "media": "es/medios/", "es/medios": "media/"}
 
 
 RACE = [
@@ -140,7 +140,7 @@ def page(path, title, desc, body, current, lang="en", ld=None):
         c = f' class="{cls}"' if cls else ""
         return f'<a href="{href if href.startswith("http") else r + href}"{cur}{c}>{label}</a>'
     if es:
-        links = [a("el-giro-final/","El libro","book"),a("es/#ken","Sobre Ken","about"),a("es/#parroquias","Parroquias","par"),a("es/#contacto","Contacto","contact")]
+        links = [a("el-giro-final/","El libro","book"),a("es/#ken","Sobre Ken","about"),a("es/#parroquias","Parroquias","par"),a("es/medios/","Medios","media"),a("es/#contacto","Contacto","contact")]
         cta = a(ER_GF,"Comprar el libro","x","buy")
     else:
         links = [a("the-final-turn/","The Book","book"),a("about/","About Ken","about"),a("parishes/","Parishes &amp; Groups","par"),a("media/","Media","media"),a("contact/","Contact","contact")]
@@ -153,19 +153,20 @@ def page(path, title, desc, body, current, lang="en", ld=None):
                f'<a href="{es_href}" lang="es" hreflang="es" title="Sitio en español, El Giro Final" aria-label="Español"{' aria-current="true"' if es else ""}><span class="lg">Español</span><span class="sh">ES</span></a></div>')
     ldtag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ""
     doc = f"""<!doctype html>
-<html lang="{lang}">
+<html lang="{lang}" translate="no">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="{r}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="https://kenyoungerauthor.com/assets/img/{'el-giro-final' if es else 'the-final-turn'}-cover.jpg">
 <link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/site.css?v=12">
+<link rel="stylesheet" href="{r}assets/site.css?v=14">
 <script>try{{if(localStorage.getItem('desktopView')==='1'){{document.documentElement.classList.add('desktop-view');document.querySelector('meta[name=viewport]').setAttribute('content','width=1280')}}}}catch(e){{}}</script>
 {ldtag}
 </head>
@@ -554,7 +555,7 @@ def about():
   <div class="lr-mark"><em>A team Ken supports</em><a href="https://www.liferunners.org/"><img src="{r}assets/img/life-runners-logo.png" width="650" height="381" alt="LIFE Runners"></a><span>Remember the Unborn</span></div>
   <div>
     <h2>Running for life with LIFE Runners</h2>
-    <p>Ken supports LIFE Runners, which describes itself as the world’s largest pro-life team. Its members wear the “REMEMBER The Unborn” jersey as a public witness for life.</p>
+    <p>Ken supports LIFE Runners, a pro-life running team whose members wear the “REMEMBER The Unborn” jersey as a public witness for life.</p>
     <div class="btns"><a class="btn" href="https://www.liferunners.org/donate/">Give to LIFE Runners</a><a class="btn line" href="https://www.liferunners.org/">Visit LIFE Runners</a></div>
   </div>
 </div></section>"""
@@ -624,6 +625,44 @@ def media():
     page(p, "Media Kit · Ken Younger", "Media kit for Ken Younger, author of The Final Turn: bios, book facts, and cover images.", body, "media")
 
 
+def media_es():
+    p = "es/medios"; r = depth(p)
+    facts = [("Título","El Giro Final: Guía para el laico sobre el examen de conciencia, la reconciliación y la preparación para la eternidad"),("Autor","Ken Younger"),
+             ("Prólogo","Dra. Ronda Chervin"),("Editorial","En Route Books and Media"),("Formato","Tapa blanda $14.95"),
+             ("Edición en inglés",f'<em>The Final Turn</em>, en <a href="{AMZ_PB}">Amazon</a>, <a href="{AMZ_K}">Kindle</a> y <a href="{AUDIBLE}">Audible</a>'),
+             ("Dónde comprar",f'<a href="{ER_GF}">En Route Books and Media</a> · <a href="{ER_INST}">Pedidos para grupos</a>')]
+    rows = "".join(f"<tr><th scope=\"row\">{k}</th><td>{v}</td></tr>" for k, v in facts)
+    body = f"""
+<section class="page-head"><div class="wrap">
+  <span class="cap">Medios</span>
+  <h1>Para entrevistas, boletines y programas.</h1>
+  <p class="lede">Biografías, datos del libro e imágenes, listos para usar.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap split">
+  <div>
+    <div class="biobox"><span class="cap">Biografía breve</span><button class="copy" type="button">Copiar</button><p class="bio-text" style="margin:0">{BIO_SHORT_ES}</p></div>
+    <div class="biobox"><span class="cap">Biografía completa</span><button class="copy" type="button">Copiar</button><p class="bio-text" style="margin:0">{BIO_ES}</p></div>
+  </div>
+  <div><span class="cap">Datos del libro</span><table class="facts">{rows}</table></div>
+</div></section>
+
+<section class="tint"><div class="wrap">
+  <span class="cap">Imágenes</span><h2>Portadas y foto</h2>
+  <div class="downloads">
+    <a href="{r}assets/img/el-giro-final-cover.jpg" download><figure><img src="{r}assets/img/el-giro-final-cover.jpg" width="1250" height="2026" alt="Portada de El Giro Final" loading="lazy"><figcaption>Portada de El Giro Final</figcaption></figure></a>
+    <a href="{r}assets/img/the-final-turn-cover.jpg" download><figure><img src="{r}assets/img/the-final-turn-cover.jpg" width="1250" height="2026" alt="Portada de The Final Turn" loading="lazy"><figcaption>Portada de The Final Turn</figcaption></figure></a>
+    <a href="{r}assets/img/ken-younger.jpg" download><figure><img src="{r}assets/img/ken-younger.jpg" width="2000" height="1564" alt="Ken Younger con su nieto" loading="lazy"><figcaption>Foto del autor</figcaption></figure></a>
+  </div>
+</div></section>
+
+<section class="dark finish"><div class="wrap">
+  <h2>¿Solicitud de entrevista o evento?</h2>
+  <div class="btns"><a class="btn" href="{r}es/#contacto">Escribir a Ken</a></div>
+</div></section>"""
+    page(p, "Medios · Ken Younger", "Kit de medios de Ken Younger, autor de El Giro Final: biografías, datos del libro e imágenes.", body, "media", lang="es")
+
+
 def contact():
     p = "contact"; r = depth(p)
     body = f"""
@@ -643,5 +682,5 @@ def contact():
 
 
 if __name__ == "__main__":
-    home(); book_page(); giro_page(); es_home(); about(); parishes(); media(); contact()
+    home(); book_page(); giro_page(); es_home(); about(); parishes(); media(); media_es(); contact()
     print("built")
