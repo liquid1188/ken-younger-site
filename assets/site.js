@@ -71,8 +71,16 @@
       card.querySelector('h3').textContent=names[i];
       card.querySelector('.of').innerHTML=T(`Station ${i+1} of 14`,`Estación ${i+1} de 14`)+' · <span class="mi"></span>';card.querySelector('.mi').textContent=data[i].m;card.querySelector('.verse').textContent=data[i].v;{const ch=card.querySelector('.chap');if(ch)ch.textContent=data[i].c||''}card.querySelector('.ref').textContent=data[i].r;
     }
-    function stop(){if(timer){clearInterval(timer);timer=null}}
-    function run(){stop();let i=0;go(0);timer=setInterval(()=>{i++;if(i>13){stop();return}go(i)},matchMedia('(prefers-reduced-motion:reduce)').matches?1800:1100)}
+    const runBtn=card.querySelector('.run'), runLabel=runBtn.textContent;
+    function setRun(state){runBtn.textContent=state==='running'?T('Pause','Pausar'):state==='paused'?T('Keep running','Seguir'):runLabel;runBtn.setAttribute('aria-pressed',state==='running')}
+    let paused=false;
+    function stop(p){if(timer){clearInterval(timer);timer=null}paused=!!p;setRun(p?'paused':'idle')}
+    function run(){
+      if(timer){stop(true);return}
+      let i=(paused&&cur<13)?cur:0; if(i===0)go(0);
+      paused=false; setRun('running');
+      timer=setInterval(()=>{i++;if(i>13){stop();return}go(i)},matchMedia('(prefers-reduced-motion:reduce)').matches?5000:3500);
+    }
     card.querySelector('.prev').addEventListener('click',()=>{stop();go(Math.max(0,cur-1))});
     card.querySelector('.next').addEventListener('click',()=>{stop();go(Math.min(13,cur+1))});
     card.querySelector('.run').addEventListener('click',run);

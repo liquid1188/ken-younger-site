@@ -192,7 +192,7 @@ def page(path, title, desc, body, current, lang="en", ld=None):
 <span>{'Sitio por' if es else 'Site by'} <a href="https://lickitysplitweb.com">Lickity Split Web Design</a></span>
 </div>
 </div></footer>
-<script src="{r}assets/site.js?v=7" defer></script>
+<script src="{r}assets/site.js?v=8" defer></script>
 </body>
 </html>
 """
@@ -248,7 +248,7 @@ def course(es=False):
     <div class="ctl"><button class="prev" type="button" aria-label="{T('Previous station','Estación anterior')}">←</button><button class="next" type="button" aria-label="{T('Next station','Estación siguiente')}">→</button><button class="run" type="button">{T('Run the course','Recorrer')}</button></div>
   </div>
 </div>
-<p class="map-note">{T('The fourteen Stations of the Cross set along a 26.2-mile course, each with its Scripture (Douay-Rheims) and the chapter of the book that runs with it. Tap a station, use the arrows, or run the whole course.','Las catorce estaciones del Vía Crucis a lo largo de un maratón de 42,2 kilómetros, cada una con su lectura bíblica. Toque una estación o recorra todo el camino.')}</p>"""
+<p class="map-note">{T('The fourteen Stations of the Cross set along a 26.2-mile course, each with its Scripture (Douay-Rheims) and the chapter of the book that runs with it.<br>Tap a station, use the arrows, or run the whole course.','Las catorce estaciones del Vía Crucis a lo largo de un maratón de 42,2 kilómetros, cada una con su lectura bíblica.<br>Toque una estación o recorra todo el camino.')}</p>"""
 
 
 def moves(es=False):
