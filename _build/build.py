@@ -62,10 +62,10 @@ BIO_ES = ("Ken Younger, feligrés de la Comunidad Católica Príncipe de la Paz 
 BIO_SHORT = ("Ken Younger is a disabled U.S. Air Force veteran, a marathoner, a former SOLT Lay Missionary, and a parishioner of Prince of Peace Catholic Community in Houston. "
   "He is the author of The Final Turn: A Layman’s Guide to Self-Examination, Reconciliation, and Preparing for Eternity (En Route Books and Media), "
   "with a Spanish edition, El Giro Final, now available.")
-DESC_EN = ["<em>The Final Turn</em> is a practical, 14-station spiritual playbook designed to help lay Catholics navigate self-examination, reconciliation, and preparation for eternity.",
+DESC_EN = ["<em>The Final Turn</em> is a practical, 14-station spiritual playbook designed to help Christians, Catholic and non-Catholic alike, navigate self-examination, reconciliation, and preparation for eternity.",
   "Having run a 26.2-mile marathon, Ken Younger draws a powerful, lived connection between the grueling physical toll of the “Stations of the Course” and the spiritual suffering endured in the Stations of the Cross.",
   "This guide meets you in the gritty reality of the course, offering a guiding light for weary runners to navigate their final miles and move forward on a more straightforward path toward eternity."]
-DESC_ES = ["<em>El Giro Final</em> es una guía espiritual práctica de catorce estaciones, concebida para ayudar a los católicos laicos en el examen de conciencia, la reconciliación y la preparación para la eternidad.",
+DESC_ES = ["<em>El Giro Final</em> es una guía espiritual práctica de catorce estaciones, concebida para ayudar a todos los cristianos, católicos y no católicos por igual, en el examen de conciencia, la reconciliación y la preparación para la eternidad.",
   "Tras haber corrido un maratón de 42,2 kilómetros, Ken Younger establece, desde su propia experiencia, una profunda conexión entre el extenuante esfuerzo físico de las «estaciones del recorrido» y el sufrimiento espiritual vivido en las estaciones del Vía Crucis.",
   "Esta guía acompaña al lector en la dura realidad del camino, ofreciendo una luz orientadora a los corredores fatigados para afrontar sus últimos kilómetros y avanzar por un sendero más recto hacia la eternidad."]
 
@@ -370,7 +370,7 @@ def home():
     <div>
       <span class="cap">The new book from Ken Younger</span>
       <h1>The ultimate race cannot be run on human grit alone.</h1>
-      <p class="lede"><em>The Final Turn</em> is a fourteen-station spiritual guide for lay Catholics on self-examination, reconciliation, and preparing for eternity, from a marathoner who has run all 26.2 miles.</p>
+      <p class="lede"><em>The Final Turn</em> is a fourteen-station spiritual guide for all Christians, Catholic and non-Catholic alike, on self-examination, reconciliation, and preparing for eternity, from a marathoner who has run all 26.2 miles.</p>
       <div class="btns"><a class="btn" href="{AMZ_PB}">Buy the paperback</a><a class="btn line" href="{r}the-final-turn/#course">Inside the book</a></div>
     </div>
     {book3d(r, "the-final-turn-cover.jpg", "The Final Turn by Ken Younger, foreword by Dr. Ronda Chervin")}
@@ -398,7 +398,7 @@ def home():
 {es_strip(r)}
 
 {finish_band(r)}"""
-    page(p, "Ken Younger · The Final Turn", "The Final Turn by Ken Younger: a fourteen-station spiritual guide for lay Catholics on self-examination, reconciliation, and preparing for eternity.", body, "home", ld=BOOK_LD)
+    page(p, "Ken Younger · The Final Turn", "The Final Turn by Ken Younger: a fourteen-station spiritual guide for all Christians, Catholic and non-Catholic alike, on self-examination, reconciliation, and preparing for eternity.", body, "home", ld=BOOK_LD)
 
 
 def es_strip(r):
@@ -488,7 +488,7 @@ def es_home():
     <div>
       <span class="cap">El nuevo libro de Ken Younger</span>
       <h1>La carrera definitiva no puede correrse solo con la fuerza de voluntad humana.</h1>
-      <p class="lede"><em>El Giro Final</em> es una guía espiritual de catorce estaciones para los católicos laicos sobre el examen de conciencia, la reconciliación y la preparación para la eternidad.</p>
+      <p class="lede"><em>El Giro Final</em> es una guía espiritual de catorce estaciones para todos los cristianos, católicos y no católicos por igual, sobre el examen de conciencia, la reconciliación y la preparación para la eternidad.</p>
       <div class="btns"><a class="btn" href="{ER_GF}">Comprar el libro</a><a class="btn line" href="{r}el-giro-final/#course">Dentro del libro</a></div>
     </div>
     {book3d(r, "el-giro-final-cover.jpg", "El Giro Final de Ken Younger")}
@@ -534,7 +534,7 @@ def es_home():
   <div><span class="cap">Contacto</span><h2>Escríbale a Ken.</h2><p class="prose">Preguntas sobre el libro, unas palabras después de leerlo, o una solicitud para su parroquia o grupo.</p></div>
   {form("contact", True)}
 </div></section>"""
-    page(p, "Ken Younger · El Giro Final", "El Giro Final de Ken Younger: una guía espiritual de catorce estaciones para los católicos laicos.", body, "home", lang="es")
+    page(p, "Ken Younger · El Giro Final", "El Giro Final de Ken Younger: una guía espiritual de catorce estaciones para todos los cristianos, católicos y no católicos por igual.", body, "home", lang="es")
 
 
 def about():
